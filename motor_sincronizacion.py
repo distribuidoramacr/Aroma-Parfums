@@ -1,3 +1,15 @@
+
+def _etiquetar_curados(items):
+    kw_tr = ('KHAMRAH','ASAD','HAWAS','9PM','9 PM','BHARARA KING','CLUB DE NUIT','YARA','VALENTINO','BORN IN ROMA','PARADOXE','MY WAY','LIBRE','ELIXIR','LE MALE','SCANDAL','BAD BOY','INVICTUS VICTORY','STRONG WITH YOU','STRONGER WITH YOU','ERBA PURA','LAYTON','ALTHAIR','DELINA','BACCARAT','ANGEL SHARE','ANGELS SHARE','IMAGINATION','OMBRE NOMADE','VULCAN','LIQUID BRUN','ECLAIRE','BIANCO LATTE')
+    kw_mv = ('SAUVAGE','BLEU DE CHANEL','1 MILLION','ONE MILLION','GOOD GIRL','LA VIE EST BELLE','EROS','ACQUA DI GIO','BLACK OPIUM','LIGHT BLUE','212','INVICTUS','ADVENTURE','CLUB DE NUIT INTENSE','KHAMRAH','YARA','HAWAS','BHARARA KING','ALLURE HOMME','COCO MADEMOISELLE','MISS DIOR','CHANCE','OLYMPEA','LADY MILLION')
+    kw_cl = ('ACQUA DI GIO','CK ONE','COOL WATER','ETERNITY','LE MALE','FAHRENHEIT','POLO BLUE','POLO BLACK','HUGO','BOSS BOTTLED','212','LIGHT BLUE','CHANEL NO 5','COCO MADEMOISELLE','JADORE','ALLURE','ANGEL','ALIEN','TERRE D HERMES','TERRE DHERMES','AVENTUS','GREEN IRISH TWEED','SILVER MOUNTAIN','CREED','OMBRE LEATHER','TOBACCO VANILLE','OUD WOOD','FERRAGAMO','VERSACE POUR HOMME','DYLAN BLUE')
+    for it in items:
+        nm = str(it.get('n', '')).upper()
+        it['tr'] = 1 if (any(k in nm for k in kw_tr) or it.get('o') == 1) else 0
+        it['mv'] = 1 if any(k in nm for k in kw_mv) else 0
+        it['cl'] = 1 if any(k in nm for k in kw_cl) else 0
+    return items
+
 import os,sys,json,re,math,time
 from urllib.request import urlopen,Request
 def m5a(v):return int(math.ceil(v/5.0)*5)
@@ -80,6 +92,7 @@ def main():
      pa_v=int(c.get('p_ant',it.get('p',pf)));sv_v=pf-pa_v
      it.update({'k':kf,'p':pf,'s':sf,'m':mf,'sv':sv_v,'o':1 if sv_v<0 else 0,'w':0})
      if sv_v<0:it.update({'d':abs(sv_v),'ds':abs(sv_v),'dm':abs(sv_v),'df':abs(int(c.get('diff',0)))})
+  _etiquetar_curados(items)
   open('datos.js','w',encoding='utf-8').write(a+'='+json.dumps(items,ensure_ascii=False,separators=(',',':'))+';\n')
   pend.update({'cambios':list(c for c in pend.get('cambios',list()) if (str(c.get('id') or '').strip() or ('NAM_'+norm(c.get('n','')))) not in sids)})
   json.dump(pend,open('pendientes.json','w',encoding='utf-8'),ensure_ascii=False,indent=2)
