@@ -83,23 +83,12 @@
 65. CADA MODIFICACION O RESTAURACION DE index.html DEBE EJECUTAR SIEMPRE files.download('index.html') PARA DEJARLO ACTUALIZADO EN LA PC.
 
 === PUNTO EXACTO DE CONTINUIDAD ===
-FECHA_HONDURAS: 2026-11-26 01:49 CST | ESTADO: CIERRE NOCTURNO VERIFICADO EN VIVO
+FECHA_HONDURAS: 2026-11-28 14:15 CST | REGLAS ACTIVAS: 1 A 66
 REPO: distribuidoramacr/Aroma-Parfums | BRANCH: main
-
-REGLAS OPERATIVAS DE INGENIERIA ACTIVAS:
-- Regla 14/18/20/24: Ejecutar siempre 1 solo bloque atomico por turno en Colab; verificar conteo exacto de etiquetas <script> antes y despues; validar el 100% del JS extraido con node --check (0 errores) antes de escribir index.html o hacer git push.
-- Regla 40: Usar texto ASCII limpio en etiquetas internas/commits y wrappers p() de 88 columnas en salidas de Colab.
-- Regla 54: Todo modulo nuevo inicia con auditoria de solo lectura (sin modificar archivos hasta confirmar estructura real).
-- Regla 57/58/59/63/64: Mantener sincronizado respaldo_protocolo_aroma.txt en main con el punto exacto de continuidad.
-- Regla 65: Descargar automaticamente a Downloads mediante google.colab.files.download tanto index.html actualizado como respaldo_protocolo_aroma_REFRESH.txt en cada cierre o cambio relevante.
-
-MODULOS COMPLETADOS Y VERIFICADOS EN VIVO (CHECK):
-- [OK] Modulo 1 (Sincronizador Manual + Cuarentena Selectiva):
-  * Comparacion lado a lado ("Mi Tienda" vs "Nuevo") con diferencia exacta de costo (+L / -L).
-  * Etiquetas limpias en una sola linea para celular y PC: Costo:, Detalle:, Socio:, Mayor:, Estado:.
-  * Miniatura 48x48px con onclick="window.verZoomSync(this.src)" que abre vista ampliada en pantalla completa al tocarla/hacer clic (NODE_CHECK: 0 ERRORES).
-
-PENDIENTES PARA LA PROXIMA SESION (EN ORDEN):
-1. [PENDIENTE - SIGUIENTE PASO] Modulo 2 (Control de Red y Semaforo): Iniciar auditoria de solo lectura (cambiarTabRed / accionBloqueoRed / vistas de Red, Socios, Mayoristas y Semaforo en index.html).
-2. [PENDIENTE] Modulo 3: Revision del flujo de pedidos/carrito y sincronizacion de stock/precios en vivo.
-3. [PENDIENTE] Modulo 4: Verificacion final integral de paneles administrativos en celular y PC.
+ESTADO:
+- Corregido reparto de ofertas en motor_sincronizacion.py, index.html y datos.js:
+  * Mantiene intactos umbrales de rebaja (df <= -100; pof = 150 si p >= 1600 else 100).
+  * Rebaja 50% (d) aplicada unicamente al consumidor final (p_sug); Socio (s) y Mayorista (m) mantienen tarifa base sin rebaja doble y muestran exactamente OFERTA -L {d}.
+  * MUGLER ANGEL ELIXIR EDP 100ML (M) unificado a d=100, ds=100, dm=100 (OFERTA -L 100).
+  * MAISON ALHAMBRA JEAN LOWE FANTASME EDP unificado a d=60, ds=60, dm=60 (OFERTA -L 60).
+- PENDIENTE SIGUIENTE PASO: Verificar en vivo las 3 vistas (Detalle, Socio, Mayorista) y luego implementar los 3 filtros combinables (Top Tendencias, Mas Vendidas, Clasicas).
