@@ -123,7 +123,7 @@ def main():
     pa,rb=int(it.get('p',0)),abs(df);pof=150 if pa>=1600 else 100
     if rb<pof:continue
     d50=m5c(rb*0.5)
-    cmb.append({'id':iid,'tipo':'OFERTA','n':it.get('n',''),'c':it.get('c',''),'l':lin,'i':it.get('i',''),'k_ant':ka,'k_nuevo':kn,'diff':df,'rebaja_lafe':rb,'p_ant':pa,'s_ant':it.get('s',0),'m_ant':it.get('m',0),'p_sug':max(kn+100,pa-d50),'s_sug':int(it.get('s',0)),'m_sug':int(it.get('m',0))})
+    cmb.append({'id':iid,'tipo':'OFERTA','n':it.get('n',''),'c':it.get('c',''),'l':lin,'i':it.get('i',''),'k_ant':ka,'k_nuevo':kn,'diff':df,'rebaja_lafe':rb,'p_ant':pa,'s_ant':it.get('s',0),'m_ant':it.get('m',0),'p_sug':max(kn+100,pa-d50),'s_sug':max(kn+50,int(it.get('s',0))-d50),'m_sug':max(kn+25,int(it.get('m',0))-d50)})
  casas_ok=set(norm(i.get('c','')) for i in items if i.get('c'))
  ix=1
  for cl,lv in vivo.items():

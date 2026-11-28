@@ -83,12 +83,13 @@
 65. CADA MODIFICACION O RESTAURACION DE index.html DEBE EJECUTAR SIEMPRE files.download('index.html') PARA DEJARLO ACTUALIZADO EN LA PC.
 
 === PUNTO EXACTO DE CONTINUIDAD ===
-FECHA_HONDURAS: 2026-11-28 14:15 CST | REGLAS ACTIVAS: 1 A 66
+FECHA_HONDURAS: 2026-11-28 14:45 CST | REGLAS ACTIVAS: 1 A 66
 REPO: distribuidoramacr/Aroma-Parfums | BRANCH: main
 ESTADO:
-- Corregido reparto de ofertas en motor_sincronizacion.py, index.html y datos.js:
-  * Mantiene intactos umbrales de rebaja (df <= -100; pof = 150 si p >= 1600 else 100).
-  * Rebaja 50% (d) aplicada unicamente al consumidor final (p_sug); Socio (s) y Mayorista (m) mantienen tarifa base sin rebaja doble y muestran exactamente OFERTA -L {d}.
-  * MUGLER ANGEL ELIXIR EDP 100ML (M) unificado a d=100, ds=100, dm=100 (OFERTA -L 100).
-  * MAISON ALHAMBRA JEAN LOWE FANTASME EDP unificado a d=60, ds=60, dm=60 (OFERTA -L 60).
-- PENDIENTE SIGUIENTE PASO: Verificar en vivo las 3 vistas (Detalle, Socio, Mayorista) y luego implementar los 3 filtros combinables (Top Tendencias, Mas Vendidas, Clasicas).
+- Sistema de ofertas 100% cuadrado en motor_sincronizacion.py, index.html y datos.js:
+  * Mantiene umbrales de rebaja (df <= -100; pof = 150 si p >= 1600 else 100).
+  * Traslada el 50% de rebaja (d50) a las 3 tarifas (p_sug, s_sug, m_sug) con badge uniforme OFERTA -L {d} y leyenda verde 'Precio final con oferta aplicada' / 'Tarifa con oferta aplicada'.
+- SIGUIENTE PASO: Implementar los 3 filtros automáticos combinables en index.html + motor_sincronizacion.py + GitHub Actions:
+  a) Top Tendencias ("tr": 1)
+  b) Más Vendidas ("mv": 1)
+  c) Clásicas ("cl": 1)
