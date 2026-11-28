@@ -86,10 +86,12 @@
 - Regla 69: Prohibido absoluto usar find() + slicing para modificar codigo JS o HTML; usar unicamente reemplazos exactos de frases cortas unicas validados con node --check antes de escribir.
 
 === PUNTO EXACTO DE CONTINUIDAD ===
-FECHA_HONDURAS: 2026-11-28 16:00 CST | REGLAS ACTIVAS: 1 A 69
+FECHA_HONDURAS: 2026-11-28 15:35 CST | REGLAS ACTIVAS: 1 A 69
 REPO: distribuidoramacr/Aroma-Parfums | WEB: distribuidoramacr.github.io/Aroma-Parfums
-ESTADO:
-- Badge de ofertas actualizado en index.html: muestra 'OFERTA -L {d} -> L {precio_con_oferta}' en Detalle, Socio y Mayorista + leyenda '✓ Oferta aplicada en el precio final'.
-- Carrito ('Tu Pedido') y WhatsApp actualizados en index.html: muestran 'Subtotal perfumes', '🔥 Descuento Oferta: -L {descOf}' y restan automáticamente el descuento en 'Total estimado'.
-- Lógica 50%/50% de ofertas y umbrales (df <= -100; pof = 150 si p >= 1600 else 100) cuadrados en motor_sincronizacion.py y datos.js.
-- Filtros combinables activos: 🔥 Top Tendencias (571), 🏆 Más Vendidas (466) y 🎩 Clásicas (401).
+COMPLETADO Y VERIFICADO EN VIVO (CON CAPTURAS):
+- Ofertas 50%/50% + badge 'OFERTA -L {d} -> L {precio_con_oferta}' + '✓ Oferta aplicada en el precio final' en Detalle, Socio y Mayorista.
+- Carrito ('Tu Pedido') + WhatsApp con '🔥 Descuento Oferta: -L {descOf}' restado del Total estimado.
+- 3 Filtros combinables en vivo + GitHub Actions: 🔥 Top Tendencias (571), 🏆 Más Vendidas (466), 🎩 Clásicas (401).
+PENDIENTE AL RETOMAR:
+1. Sincronizar la barra flotante inferior del carrito ('1 perfumes • Total: L ...') para que reste también descOf (igual que cartTotalModal).
+2. Siguiente módulo comercial a elección del usuario.
