@@ -81,14 +81,15 @@
 64. PROHIBIDO USAR INDICES CON CORCHETES DE CERO EN BLOQUES PARA COPIAR (SE PIERDEN EN MARKDOWN); USAR SIEMPRE .partition().
 
 65. CADA MODIFICACION O RESTAURACION DE index.html DEBE EJECUTAR SIEMPRE files.download('index.html') PARA DEJARLO ACTUALIZADO EN LA PC.
+- Regla 67: Entregar Refresh de Continuidad cada 8 ciclos (pregunta+respuesta) y validar siempre cadenas exactas con repr() en solo lectura antes de reemplazar.
+- Regla 68: Prohibido usar anclas largas con corchetes o escapes multilinea en reemplazos; construir corchetes con chr(91)/chr(93) si se requieren.
+- Regla 69: Prohibido absoluto usar find() + slicing para modificar codigo JS o HTML; usar unicamente reemplazos exactos de frases cortas unicas validados con node --check antes de escribir.
 
 === PUNTO EXACTO DE CONTINUIDAD ===
-FECHA_HONDURAS: 2026-11-28 15:05 CST | REGLAS ACTIVAS: 1 A 66
+FECHA_HONDURAS: 2026-11-28 16:00 CST | REGLAS ACTIVAS: 1 A 69
 REPO: distribuidoramacr/Aroma-Parfums | WEB: distribuidoramacr.github.io/Aroma-Parfums
 ESTADO:
-- Sistema de ofertas 100% cuadrado en motor_sincronizacion.py, index.html y datos.js (50/50 trasladado a Detalle, Socio y Mayorista con etiqueta verde de oferta aplicada).
-- Implementados los 3 filtros automáticos combinables en index.html + motor_sincronizacion.py + datos.js + sincronizar.yml:
-  a) Top Tendencias ("tr": 1)
-  b) Más Vendidas ("mv": 1)
-  c) Clásicas ("cl": 1)
-- Pasarelas con tarjeta descartadas (solo Transferencia Bancaria 0% comisión y Contra Entrega).
+- Badge de ofertas actualizado en index.html: muestra 'OFERTA -L {d} -> L {precio_con_oferta}' en Detalle, Socio y Mayorista + leyenda '✓ Oferta aplicada en el precio final'.
+- Carrito ('Tu Pedido') y WhatsApp actualizados en index.html: muestran 'Subtotal perfumes', '🔥 Descuento Oferta: -L {descOf}' y restan automáticamente el descuento en 'Total estimado'.
+- Lógica 50%/50% de ofertas y umbrales (df <= -100; pof = 150 si p >= 1600 else 100) cuadrados en motor_sincronizacion.py y datos.js.
+- Filtros combinables activos: 🔥 Top Tendencias (571), 🏆 Más Vendidas (466) y 🎩 Clásicas (401).
