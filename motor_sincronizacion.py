@@ -257,7 +257,7 @@ def ejecutar_inteligencia_aroma(d_path='/content/datos.js'):
     for nk, info in list(prive_map.items())[:80]:
         if nuevos_prx >= 12:
             break
-        if any(v in nk for v in virales_kw) and not any(nk in ex or ex in nk for ex in existentes_norm if len(ex) > 5):
+        if 'pc ' not in nk and 'set ' not in nk and any(v in nk for v in virales_kw) and not any(nk in ex or ex in nk for ex in existentes_norm if len(ex) > 5):
             max_id += 1
             v_up = str(info['vendor'] or 'DISENADOR').upper()
             lin = 'ARABE' if any(x in v_up for x in ['LATTAFA','ARMAF','AFNAN','RASASI','BHARARA','AL HARAMAIN','PARIS CORNER','FRENCH AVENUE']) else 'DISENADOR'
@@ -292,7 +292,8 @@ def ejecutar_inteligencia_aroma(d_path='/content/datos.js'):
             mv_score += 55
         if any(v in nk for v in virales_kw):
             score += 65
-            it['tr'] = 1
+            if disp or it.get('prx') == 1:
+                it['tr'] = 1
         if disp and it.get('w') == 1:
             score += 25
             it['tr'] = 1
