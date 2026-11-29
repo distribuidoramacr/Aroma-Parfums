@@ -1,15 +1,3 @@
-
-def _etiquetar_curados(items):
-    kw_tr = ('KHAMRAH','ASAD','HAWAS','9PM','9 PM','BHARARA KING','CLUB DE NUIT','YARA','VALENTINO','BORN IN ROMA','PARADOXE','MY WAY','LIBRE','ELIXIR','LE MALE','SCANDAL','BAD BOY','INVICTUS VICTORY','STRONG WITH YOU','STRONGER WITH YOU','ERBA PURA','LAYTON','ALTHAIR','DELINA','BACCARAT','ANGEL SHARE','ANGELS SHARE','IMAGINATION','OMBRE NOMADE','VULCAN','LIQUID BRUN','ECLAIRE','BIANCO LATTE')
-    kw_mv = ('SAUVAGE','BLEU DE CHANEL','1 MILLION','ONE MILLION','GOOD GIRL','LA VIE EST BELLE','EROS','ACQUA DI GIO','BLACK OPIUM','LIGHT BLUE','212','INVICTUS','ADVENTURE','CLUB DE NUIT INTENSE','KHAMRAH','YARA','HAWAS','BHARARA KING','ALLURE HOMME','COCO MADEMOISELLE','MISS DIOR','CHANCE','OLYMPEA','LADY MILLION')
-    kw_cl = ('ACQUA DI GIO','CK ONE','COOL WATER','ETERNITY','LE MALE','FAHRENHEIT','POLO BLUE','POLO BLACK','HUGO','BOSS BOTTLED','212','LIGHT BLUE','CHANEL NO 5','COCO MADEMOISELLE','JADORE','ALLURE','ANGEL','ALIEN','TERRE D HERMES','TERRE DHERMES','AVENTUS','GREEN IRISH TWEED','SILVER MOUNTAIN','CREED','OMBRE LEATHER','TOBACCO VANILLE','OUD WOOD','FERRAGAMO','VERSACE POUR HOMME','DYLAN BLUE')
-    for it in items:
-        nm = str(it.get('n', '')).upper()
-        it['tr'] = 1 if (any(k in nm for k in kw_tr) or it.get('o') == 1) else 0
-        it['mv'] = 1 if any(k in nm for k in kw_mv) else 0
-        it['cl'] = 1 if any(k in nm for k in kw_cl) else 0
-    return items
-
 import os,sys,json,re,math,time
 from urllib.request import urlopen,Request
 def m5a(v):return int(math.ceil(v/5.0)*5)
@@ -72,10 +60,7 @@ def main():
   apr=json.load(open('aprobados.json',encoding='utf-8'))
   pend=json.load(open('pendientes.json',encoding='utf-8'))
   sids,ped=set(str(x) for x in apr.get('ids',list())),apr.get('precios',dict())
-  mp={}
-  for i in items:
-    if str(i.get('id') or '').strip(): mp[str(i.get('id')).strip()]=i
-    mp['NAM_'+norm(i.get('n',''))]=i
+  mp=dict((str(i.get('id','')),i) for i in items)
   mx=max((int(i.get('id',0)) for i in items if str(i.get('id','')).isdigit()),default=0)
   for c in pend.get('cambios',list()):
    cid=str(c.get('id',''))
@@ -91,10 +76,9 @@ def main():
      kf=int(c.get('k_nuevo',it.get('k',0)));pf=int(ped.get(cid,c.get('p_sug',it.get('p',0))));sf=m5a(kf+((pf-kf)*0.5));mf=int(c.get('m_sug',it.get('m',0)))
      pa_v=int(c.get('p_ant',it.get('p',pf)));sv_v=pf-pa_v
      it.update({'k':kf,'p':pf,'s':sf,'m':mf,'sv':sv_v,'o':1 if sv_v<0 else 0,'w':0})
-     if sv_v<0:it.update({'d':abs(sv_v),'ds':abs(sv_v),'dm':abs(sv_v),'df':abs(int(c.get('diff',0)))})
-  _etiquetar_curados(items)
-  open('datos.js','w',encoding='utf-8').write(a+'='+json.dumps(items,ensure_ascii=False,separators=(',',':'))+';\n')
-  pend.update({'cambios':list(c for c in pend.get('cambios',list()) if (str(c.get('id') or '').strip() or ('NAM_'+norm(c.get('n','')))) not in sids)})
+     if sv_v<0:it.update({'d':abs(sv_v),'ds':max(0,int(c.get('s_ant',sf))-sf),'dm':max(0,int(c.get('m_ant',mf))-mf),'df':abs(int(c.get('diff',0)))})
+  open('datos.js','w',encoding='utf-8').write('window.PRODUCTOS='+json.dumps(items,ensure_ascii=False,separators=(',',':'))+';\n')
+  pend.update({'cambios':list(c for c in pend.get('cambios',list()) if str(c.get('id','')) not in sids)})
   json.dump(pend,open('pendientes.json','w',encoding='utf-8'),ensure_ascii=False,indent=2)
   return
  vivo=dict()
@@ -104,15 +88,7 @@ def main():
   if relleno(tit,ptp,tg):continue
   imgs=pr.get('images',list());imu=imgs.pop(0).get('src','') if imgs else ''
   for v in pr.get('variants',list()):
-   vt=v.get('title','').strip()
-   vtu=vt.upper()
-   mv=re.search(r'\b\d+\s*ML\b',vtu)
-   if not vt or vt=='Default Title':fn=tit
-   elif mv and re.search(r'\b\d+\s*ML\b',tit,re.I):
-    fn=re.sub(r'\b\d+\s*ML\b',mv.group(0),tit,count=1,flags=re.I)
-   elif any(k in vtu for k in ('TESTER','ESTUCHE','SET')):
-    fn=re.sub(r'\b\d+\s*ML\b',vtu,tit,count=1,flags=re.I) if re.search(r'\b\d+\s*ML\b',tit,re.I) else (tit+' '+vt)
-   else:fn=tit+' '+vt
+   vt=v.get('title','');fn=tit if(not vt or vt=='Default Title')else(tit+' - '+vt)
    if relleno(fn,ptp,tg):continue
    pc,cp=float(v.get('price') or 0),float(v.get('compare_at_price') or 0)
    if pc<=100:continue
@@ -120,15 +96,12 @@ def main():
  cmb,ex=list(),set()
  for it in items:
   cl=norm(it.get('n',''));ex.add(cl)
-  cl_b=re.sub(r'\s*\(?DUPE.*$','',cl)
-  if cl not in vivo:
-   cl=next((k for k in vivo if re.sub(r'\s*\(?DUPE.*$','',k)==cl_b),'')
-  if not cl:continue
-  lv=vivo.get(cl);iid,ka,kn=(str(it.get('id') or '').strip() or ('NAM_'+norm(it.get('n','')))),int(it.get('k',0)),int(lv.get('k',0));lin=it.get('l',linea_c(it.get('c',''),it.get('n','')))
+  if cl not in vivo:continue
+  lv=vivo.get(cl);iid,ka,kn=str(it.get('id','')),int(it.get('k',0)),int(lv.get('k',0));lin=it.get('l',linea_c(it.get('c',''),it.get('n','')))
   if int(it.get('a',0))!=int(lv.get('a',0)):cmb.append({'id':iid,'tipo':'DISP','n':it.get('n',''),'c':it.get('c',''),'l':lin,'i':it.get('i',''),'a_nuevo':int(lv.get('a',0)),'detalle':'Agotado en La Fe' if lv.get('a')==1 else 'Disponible de nuevo'})
   if ka>0 and kn>0:
    df=kn-ka
-   if int(it.get('a',0))==0 and abs(df)/float(ka)>0.40:continue
+   if abs(df)/float(ka)>0.40:continue
    if df>=20:
     ps,ss,ms=calc(kn,lin,it.get('c',''),lv.get('p_lafe',0))
     cmb.append({'id':iid,'tipo':'SUBIO','n':it.get('n',''),'c':it.get('c',''),'l':lin,'i':it.get('i',''),'k_ant':ka,'k_nuevo':kn,'diff':df,'p_ant':it.get('p',0),'p_sug':ps,'s_sug':ss,'m_sug':ms})
@@ -144,29 +117,6 @@ def main():
   lin=linea_c(lv.get('c',''),lv.get('n',''))
   if norm(lv.get('c','')) not in casas_ok and lin=='DISENADOR':continue
   ps,ss,ms=calc(lv.get('k',0),lin,lv.get('c',''),lv.get('p_lafe',0))
-  cmb.append({'id':'NEW_'+str(ix),'tipo':'NUEVO','n':lv.get('n',''),'c':lv.get('c',''),'l':lin,'i':lv.get('i',''),'k_nuevo':lv.get('k',0),'p_lafe':lv.get('p_lafe',0),'p_sug':ps,'s_sug':ss,'m_sug':ms});ix+=1
+  cmb.append({'id':'NEW_'+str(ix),'tipo':'NUEVO','tr':0,'mv':0,'cl':0,'n':lv.get('n',''),'c':lv.get('c',''),'l':lin,'i':lv.get('i',''),'k_nuevo':lv.get('k',0),'p_lafe':lv.get('p_lafe',0),'p_sug':ps,'s_sug':ss,'m_sug':ms});ix+=1
  json.dump({'fecha':os.popen('date -u +%Y-%m-%dT%H:%M:%SZ').read().strip(),'cambios':cmb},open('pendientes.json','w',encoding='utf-8'),ensure_ascii=False,indent=2)
-
-def _opt_imagenes_webp():
-    import re as _re, os as _os
-    def _u(m):
-        u = _re.sub(r'([?&])width=\d+', r'\1width=800', m.group(0))
-        if 'width=' not in u: u += ('&' if '?' in u else '?') + 'width=800'
-        if 'format=' not in u: u += '&format=webp'
-        return u
-    pat = r'https://[^"\'\s]+/cdn/shop/[^"\'\s]+'
-    for fn in ("datos.js", "lafe_vivo.json", "aprobados.json", "pendientes.json"):
-        if _os.path.exists(fn):
-            t = open(fn, "r", encoding="utf-8").read()
-            nt, n = _re.subn(pat, _u, t)
-            if n > 0 and nt != t:
-                open(fn, "w", encoding="utf-8").write(nt)
-
-if "main" in globals() and callable(main):
-    _orig_main = main
-    def main(*a, **kw):
-        res = _orig_main(*a, **kw)
-        _opt_imagenes_webp()
-        return res
-
 if __name__=='__main__':main()
