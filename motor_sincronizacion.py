@@ -121,8 +121,6 @@ def main():
  json.dump({'fecha':os.popen('date -u +%Y-%m-%dT%H:%M:%SZ').read().strip(),'cambios':cmb},open('pendientes.json','w',encoding='utf-8'),ensure_ascii=False,indent=2)
 if __name__=='__main__':
     main()
-    ejecutar_inteligencia_aroma()
-
 
 # === INTELIGENCIA AUTOMATICA TENDENCIAS / TOP 10 / MAS VENDIDAS / CLASICAS / PROXIMAMENTE ===
 def _norm_aroma(txt):
