@@ -120,3 +120,145 @@ def main():
   cmb.append({'id':'NEW_'+str(ix),'tipo':'NUEVO','tr':0,'mv':0,'cl':0,'n':lv.get('n',''),'c':lv.get('c',''),'l':lin,'i':lv.get('i',''),'k_nuevo':lv.get('k',0),'p_lafe':lv.get('p_lafe',0),'p_sug':ps,'s_sug':ss,'m_sug':ms});ix+=1
  json.dump({'fecha':os.popen('date -u +%Y-%m-%dT%H:%M:%SZ').read().strip(),'cambios':cmb},open('pendientes.json','w',encoding='utf-8'),ensure_ascii=False,indent=2)
 if __name__=='__main__':main()
+
+
+# === INTELIGENCIA AUTOMATICA TENDENCIAS / TOP 10 / CLASICAS / PROXIMAMENTE ===
+def _norm_aroma(txt):
+    t = str(txt or '').lower()
+    for a, b in [('á','a'),('é','e'),('í','i'),('ó','o'),('ú','u'),('ñ','n'),('ò','o'),('à','a')]:
+        t = t.replace(a, b)
+    t = re.sub(r'\b(\d+\s*ml|edp|edt|parfum|extrait|intense|elixir|spray|tester|caja|set|for men|for women|homme|femme)\b', ' ', t)
+    return re.sub(r'[^a-z0-9]+', ' ', t).strip()
+
+def _calc_precios_motor(k, linea):
+    k = int(round(float(k or 0)))
+    es_arabe = 'arabe' in _norm_aroma(linea)
+    p = math.ceil((k * 1.38 + 280) / 50.0) * 50 if es_arabe else math.ceil((k * 1.32 + 350) / 50.0) * 50
+    s = math.ceil((k + (p - k) * 0.45) / 25.0) * 25
+    m = math.ceil((k + (p - k) * 0.65) / 50.0) * 50
+    if s <= k: s = k + 50
+    if m < s: m = s + 50
+    return k, int(p), int(s), int(m)
+
+def ejecutar_inteligencia_aroma(d_path='/content/datos.js'):
+    raw = open(d_path, encoding='utf-8').read()
+    _, _, body = raw.partition('=')
+    items = json.loads(body.strip().rstrip(';'))
+    cache_path = '/content/tendencias_cache.json'
+    prive_prods = []
+    try:
+        u_prive = 'https://' + 'priveperfumes.com' + '/products.json?limit=250'
+        req = Request(u_prive, headers={'User-Agent': 'Mozilla/5.0', 'Accept': 'application/json'})
+        prive_prods = json.loads(urlopen(req, timeout=18).read().decode('utf-8')).get('products', [])
+        if prive_prods:
+            open(cache_path, 'w', encoding='utf-8').write(json.dumps(prive_prods, ensure_ascii=False))
+    except Exception:
+        if os.path.exists(cache_path):
+            prive_prods = json.loads(open(cache_path, encoding='utf-8').read())
+
+    prive_map = {}
+    for idx_p, pr in enumerate(prive_prods):
+        nk = _norm_aroma(pr.get('title', ''))
+        if nk and nk not in prive_map:
+            imgs = pr.get('images') or []
+            img_u = imgs[0].get('src', '') if imgs else ''
+            prive_map[nk] = {'rank': idx_p + 1, 'title': pr.get('title', ''), 'vendor': pr.get('vendor', ''), 'img': img_u, 'tags': pr.get('tags', [])}
+
+    virales_kw = [
+        'yara', 'khamrah', 'bharara king', 'hawas', '9pm', 'club de nuit', 'baccarat rouge',
+        'stronger with you', 'born in roma', 'kayali', 'pistachio', 'le male', 'scandal',
+        'good girl', 'libre', 'sauvage', 'eros', 'bad boy', 'my way', 'delina', 'layton',
+        'aventus', 'al haramain', 'amber oud', 'asad', 'fakhar', 'bade al oud', 'eclaire',
+        'bianco latte', 'liquid brun', 'vulcan', 'island', 'nitro', 'odyssey', 'turathi'
+    ]
+    clasicas_kw = [
+        'drakkar noir', 'azzaro pour homme', 'lapidus', 'acqua di gio', 'dolce gabbana pour homme',
+        'polo blue', 'polo sport', 'polo green', 'ralph lauren polo', 'tommy', 'fahrenheit',
+        'cool water', 'eternity', 'obsession', '212', 'light blue', 'chanel no 5', 'jadore',
+        'anais anais', 'leau dissey', 'isssy miyake', 'one million', 'invictus', 'la vie est belle',
+        'bleu de chanel', 'allure homme', 'terre dhermes', 'boss bottled', 'hugo man', 'ck one',
+        'nautica voyage', 'aventus', 'green irish tweed', 'silver mountain water', 'club de nuit intense'
+    ]
+
+    existentes_norm = set()
+    max_id = 0
+    for it in items:
+        max_id = max(max_id, int(it.get('id', 0)))
+        existentes_norm.add(_norm_aroma(it.get('n', '')))
+        k_act = int(it.get('k', 0) or 0)
+        if it.get('a') == 1 and k_act > 0 and not it.get('k_fe') and not it.get('k_alt'):
+            it['k_fe'] = k_act
+        k_fe = int(it.get('k_fe', 0) or 0)
+        k_alt = int(it.get('k_alt', 0) or 0)
+        alt_disp = int(it.get('alt_disp', 0) or 0)
+        if k_fe > 0 and alt_disp == 1 and k_alt > 0:
+            k_win = min(k_fe, k_alt)
+            it['k'], it['p'], it['s'], it['m'] = _calc_precios_motor(k_win, it.get('l', ''))
+            it['a'] = 1
+            it['prx'] = 0
+        elif k_fe > 0:
+            it['k'], it['p'], it['s'], it['m'] = _calc_precios_motor(k_fe, it.get('l', ''))
+            it['a'] = 1
+            it['prx'] = 0
+        elif alt_disp == 1 and k_alt > 0:
+            it['k'], it['p'], it['s'], it['m'] = _calc_precios_motor(k_alt, it.get('l', ''))
+            it['a'] = 1
+            it['prx'] = 0
+        else:
+            it['a'] = 0
+
+    nuevos_prx = 0
+    for nk, info in list(prive_map.items())[:80]:
+        if nuevos_prx >= 12:
+            break
+        if any(v in nk for v in virales_kw) and not any(nk in ex or ex in nk for ex in existentes_norm if len(ex) > 5):
+            max_id += 1
+            v_up = str(info['vendor'] or 'DISENADOR').upper()
+            lin = 'ARABE' if any(x in v_up for x in ['LATTAFA','ARMAF','AFNAN','RASASI','BHARARA','AL HARAMAIN','PARIS CORNER','FRENCH AVENUE']) else 'DISENADOR'
+            items.insert(0, {
+                'id': max_id, 'n': info['title'], 'c': v_up, 'l': lin, 'i': info['img'],
+                'k': 0, 'p': 0, 's': 0, 'm': 0, 'a': 0, 'w': 1, 'o': 0,
+                't10': 0, 'tr': 1, 'mv': 0, 'cl': 0, 'prx': 1, 'k_fe': 0, 'k_alt': 0, 'alt_disp': 0
+            })
+            existentes_norm.add(nk)
+            nuevos_prx += 1
+
+    candidatos_t10 = []
+    for it in items:
+        it['t10'] = 0
+        it['tr'] = 1 if it.get('prx') == 1 else 0
+        it['mv'] = 0
+        it['cl'] = 0
+        nk = _norm_aroma(it.get('n', ''))
+        disp = (it.get('a') == 1)
+        score = 0
+        if nk in prive_map:
+            rk = prive_map[nk]['rank']
+            score += max(10, 120 - rk)
+            if disp and rk <= 60:
+                it['mv'] = 1
+        if any(v in nk for v in virales_kw):
+            score += 65
+            it['tr'] = 1
+        if disp and it.get('w') == 1:
+            score += 25
+            it['tr'] = 1
+        if disp and it.get('o') == 1:
+            score += 20
+            it['mv'] = 1
+        if disp and any(c in nk for c in clasicas_kw):
+            it['cl'] = 1
+        if disp and score > 0:
+            candidatos_t10.append((score, int(it.get('id', 0)), it))
+
+    candidatos_t10.sort(key=lambda x: (-x[0], -x[1]))
+    for _, _, it in candidatos_t10[:10]:
+        it['t10'] = 1
+        it['mv'] = 1
+
+    out = 'window.PRODUCTOS=' + json.dumps(items, ensure_ascii=False, separators=(',', ':')) + ';\n'
+    open(d_path, 'w', encoding='utf-8').write(out)
+    return len(items), sum(1 for x in items if x.get('t10') == 1), sum(1 for x in items if x.get('tr') == 1), sum(1 for x in items if x.get('mv') == 1), sum(1 for x in items if x.get('cl') == 1), sum(1 for x in items if x.get('prx') == 1)
+
+if __name__ == '__main__':
+    ejecutar_inteligencia_aroma()
