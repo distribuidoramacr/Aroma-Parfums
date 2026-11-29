@@ -900,4 +900,13 @@ window.descargarDatosJsPrx = function(){
 };
 
 </script>
+<script>
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.getRegistrations().then(function(regs){
+    if(regs.length){
+      Promise.all(regs.map(function(r){return r.unregister();})).then(function(){location.reload();});
+    }
+  });
+}
+</script>
 </body></html>
