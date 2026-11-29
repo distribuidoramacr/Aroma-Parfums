@@ -119,10 +119,12 @@ def main():
   ps,ss,ms=calc(lv.get('k',0),lin,lv.get('c',''),lv.get('p_lafe',0))
   cmb.append({'id':'NEW_'+str(ix),'tipo':'NUEVO','tr':0,'mv':0,'cl':0,'n':lv.get('n',''),'c':lv.get('c',''),'l':lin,'i':lv.get('i',''),'k_nuevo':lv.get('k',0),'p_lafe':lv.get('p_lafe',0),'p_sug':ps,'s_sug':ss,'m_sug':ms});ix+=1
  json.dump({'fecha':os.popen('date -u +%Y-%m-%dT%H:%M:%SZ').read().strip(),'cambios':cmb},open('pendientes.json','w',encoding='utf-8'),ensure_ascii=False,indent=2)
-if __name__=='__main__':main()
+if __name__=='__main__':
+    main()
+    ejecutar_inteligencia_aroma()
 
 
-# === INTELIGENCIA AUTOMATICA TENDENCIAS / TOP 10 / CLASICAS / PROXIMAMENTE ===
+# === INTELIGENCIA AUTOMATICA TENDENCIAS / TOP 10 / MAS VENDIDAS / CLASICAS / PROXIMAMENTE ===
 def _norm_aroma(txt):
     t = str(txt or '').lower()
     for a, b in [('á','a'),('é','e'),('í','i'),('ó','o'),('ú','u'),('ñ','n'),('ò','o'),('à','a')]:
@@ -140,29 +142,64 @@ def _calc_precios_motor(k, linea):
     if m < s: m = s + 50
     return k, int(p), int(s), int(m)
 
+def _leer_best_selling_lafe():
+    handles = []
+    cols = ['perfumeria-para-el', 'perfumeria-para-ella', 'perfumeria-arabe']
+    for col in cols:
+        try:
+            u = 'https://' + '://tiendalafe.com' + '/collections/' + col + '?sort_by=best-selling'
+            req = Request(u, headers={'User-Agent': 'Mozilla/5.0'})
+            html_col = urlopen(req, timeout=15).read().decode('utf-8', 'ignore')
+            encontrados = re.findall(r'/products/([a-z0-9\-]+)', html_col)
+            for h in encontrados:
+                nh = _norm_aroma(h.replace('-', ' '))
+                if nh and nh not in handles:
+                    handles.append(nh)
+        except Exception:
+            pass
+    return handles
+
 def ejecutar_inteligencia_aroma(d_path='/content/datos.js'):
     raw = open(d_path, encoding='utf-8').read()
     _, _, body = raw.partition('=')
     items = json.loads(body.strip().rstrip(';'))
     cache_path = '/content/tendencias_cache.json'
-    prive_prods = []
+    cache = {'prive': [], 'lafe_bs': []}
+    if os.path.exists(cache_path):
+        try:
+            loaded = json.loads(open(cache_path, encoding='utf-8').read())
+            if isinstance(loaded, dict):
+                cache = loaded
+            elif isinstance(loaded, list):
+                cache['prive'] = loaded
+        except Exception:
+            pass
+
     try:
         u_prive = 'https://' + 'priveperfumes.com' + '/products.json?limit=250'
         req = Request(u_prive, headers={'User-Agent': 'Mozilla/5.0', 'Accept': 'application/json'})
-        prive_prods = json.loads(urlopen(req, timeout=18).read().decode('utf-8')).get('products', [])
-        if prive_prods:
-            open(cache_path, 'w', encoding='utf-8').write(json.dumps(prive_prods, ensure_ascii=False))
+        pr_list = json.loads(urlopen(req, timeout=18).read().decode('utf-8')).get('products', [])
+        if pr_list:
+            cache['prive'] = pr_list
     except Exception:
-        if os.path.exists(cache_path):
-            prive_prods = json.loads(open(cache_path, encoding='utf-8').read())
+        pass
+
+    lafe_bs = _leer_best_selling_lafe()
+    if lafe_bs:
+        cache['lafe_bs'] = lafe_bs
+    open(cache_path, 'w', encoding='utf-8').write(json.dumps(cache, ensure_ascii=False))
+
+    prive_prods = cache.get('prive', [])
+    lafe_bs_list = cache.get('lafe_bs', [])
+    lafe_bs_rank = {h: i + 1 for i, h in enumerate(lafe_bs_list)}
 
     prive_map = {}
     for idx_p, pr in enumerate(prive_prods):
         nk = _norm_aroma(pr.get('title', ''))
         if nk and nk not in prive_map:
             imgs = pr.get('images') or []
-            img_u = imgs[0].get('src', '') if imgs else ''
-            prive_map[nk] = {'rank': idx_p + 1, 'title': pr.get('title', ''), 'vendor': pr.get('vendor', ''), 'img': img_u, 'tags': pr.get('tags', [])}
+            img_u = imgs[0].get('src', '') if (isinstance(imgs, list) and imgs and isinstance(imgs[0], dict)) else ''
+            prive_map[nk] = {'rank': idx_p + 1, 'title': pr.get('title', ''), 'vendor': pr.get('vendor', ''), 'img': img_u}
 
     virales_kw = [
         'yara', 'khamrah', 'bharara king', 'hawas', '9pm', 'club de nuit', 'baccarat rouge',
@@ -171,11 +208,20 @@ def ejecutar_inteligencia_aroma(d_path='/content/datos.js'):
         'aventus', 'al haramain', 'amber oud', 'asad', 'fakhar', 'bade al oud', 'eclaire',
         'bianco latte', 'liquid brun', 'vulcan', 'island', 'nitro', 'odyssey', 'turathi'
     ]
+    super_ventas_hn = [
+        'nautica voyage', 'yara', 'bharara king', 'hawas', 'club de nuit intense', '9pm',
+        'khamrah', 'sauvage', 'good girl', '212', 'one million', 'invictus', 'eros',
+        'acqua di gio', 'bleu de chanel', 'la vie est belle', 'light blue', 'libre',
+        'born in roma', 'stronger with you', 'bad boy', 'scandal', 'le male', 'cloud',
+        'thank u next', 'sweet like candy', 'amber oud', 'asad', 'fakhar', 'oud mood',
+        'vip rose', 'bright crystal', 'versace pour homme', 'dylan blue', 'montblanc explorer',
+        'legend', 'halloween', 'perry ellis 360', 'swiss army', 'starwalker', 'hugo man'
+    ]
     clasicas_kw = [
         'drakkar noir', 'azzaro pour homme', 'lapidus', 'acqua di gio', 'dolce gabbana pour homme',
         'polo blue', 'polo sport', 'polo green', 'ralph lauren polo', 'tommy', 'fahrenheit',
         'cool water', 'eternity', 'obsession', '212', 'light blue', 'chanel no 5', 'jadore',
-        'anais anais', 'leau dissey', 'isssy miyake', 'one million', 'invictus', 'la vie est belle',
+        'anais anais', 'leau dissey', 'issey miyake', 'one million', 'invictus', 'la vie est belle',
         'bleu de chanel', 'allure homme', 'terre dhermes', 'boss bottled', 'hugo man', 'ck one',
         'nautica voyage', 'aventus', 'green irish tweed', 'silver mountain water', 'club de nuit intense'
     ]
@@ -224,6 +270,7 @@ def ejecutar_inteligencia_aroma(d_path='/content/datos.js'):
             nuevos_prx += 1
 
     candidatos_t10 = []
+    candidatos_mv = []
     for it in items:
         it['t10'] = 0
         it['tr'] = 1 if it.get('prx') == 1 else 0
@@ -232,11 +279,17 @@ def ejecutar_inteligencia_aroma(d_path='/content/datos.js'):
         nk = _norm_aroma(it.get('n', ''))
         disp = (it.get('a') == 1)
         score = 0
+        mv_score = 0
+        if nk in lafe_bs_rank:
+            rk_lf = lafe_bs_rank[nk]
+            score += max(20, 140 - rk_lf)
+            mv_score += max(30, 150 - rk_lf)
         if nk in prive_map:
-            rk = prive_map[nk]['rank']
-            score += max(10, 120 - rk)
-            if disp and rk <= 60:
-                it['mv'] = 1
+            rk_pr = prive_map[nk]['rank']
+            score += max(10, 110 - rk_pr)
+            mv_score += max(15, 100 - rk_pr)
+        if any(sv in nk for sv in super_ventas_hn):
+            mv_score += 55
         if any(v in nk for v in virales_kw):
             score += 65
             it['tr'] = 1
@@ -245,20 +298,22 @@ def ejecutar_inteligencia_aroma(d_path='/content/datos.js'):
             it['tr'] = 1
         if disp and it.get('o') == 1:
             score += 20
-            it['mv'] = 1
+            mv_score += 25
         if disp and any(c in nk for c in clasicas_kw):
             it['cl'] = 1
         if disp and score > 0:
             candidatos_t10.append((score, int(it.get('id', 0)), it))
+        if disp and mv_score > 0:
+            candidatos_mv.append((mv_score, int(it.get('id', 0)), it))
 
-    candidatos_t10.sort(key=lambda x: (-x[0], -x[1]))
+    candidatos_t10.sort(key=lambda x: (x[0], x[1]), reverse=True)
     for _, _, it in candidatos_t10[:10]:
         it['t10'] = 1
+
+    candidatos_mv.sort(key=lambda x: (x[0], x[1]), reverse=True)
+    for _, _, it in candidatos_mv[:85]:
         it['mv'] = 1
 
     out = 'window.PRODUCTOS=' + json.dumps(items, ensure_ascii=False, separators=(',', ':')) + ';\n'
     open(d_path, 'w', encoding='utf-8').write(out)
     return len(items), sum(1 for x in items if x.get('t10') == 1), sum(1 for x in items if x.get('tr') == 1), sum(1 for x in items if x.get('mv') == 1), sum(1 for x in items if x.get('cl') == 1), sum(1 for x in items if x.get('prx') == 1)
-
-if __name__ == '__main__':
-    ejecutar_inteligencia_aroma()
