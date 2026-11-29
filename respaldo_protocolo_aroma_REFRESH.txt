@@ -1,0 +1,121 @@
+REGLA #0 (PRIORIDAD SUPREMA E INVIOLABLE - POR ENCIMA DE TODAS LAS DEMAS):
+- Este catalogo es propiedad exclusiva del usuario (Distribuidora MACR), NO de la IA.
+- PROHIBIDO restaurar versiones viejas (git checkout, git reset o backups) ni
+  modificar, sobrescribir o tocar absolutamente NADA de lo que ya esta hecho y
+  funcionando en vivo (datos.js, index.html, motor_sincronizacion.py, precios,
+  disponibilidad o modulos activos) sin autorizacion explicita previa del usuario.
+- Toda intervencion exige auditoria previa de SOLO LECTURA (Reglas 35/36) y
+  confirmacion expresa antes de escribir en disco.
+
+=== PROTOCOLO MAESTRO AROMA PARFUMS (REGLAS 1-46) ===
+1. Un solo bloque de codigo limpio por mensaje.
+2. Avanzar estrictamente un solo modulo y un solo boton a la vez.
+3. Esperar siempre fotografia de confirmacion antes de seguir.
+4. Auditoria de sintaxis (node --check = 0 errores) + Simulacion.
+5. Control de variables locales y globales antes de usar.
+6. Nunca dejar dos funciones con el mismo nombre.
+7. Inspeccionar primeras ocurrencias en todo el archivo.
+8. Usar siempre URL publica https://github.io
+9. No escribir Base64 manualmente; usar funciones limpias.
+10. Mantener bloques cortos, claros y modulares.
+11. Ejecutar siempre desplegar_quirurgico() para cada cambio.
+12. Corte quirurgico estricto desde funcion hasta siguiente.
+15. ANCLAS SIN SALTOS PROHIBIDOS: texto literal visible.
+16. CODIGO M: Lectura real previa + auditoria + validacion.
+17. PROHIBIDO OFFSETS IMPRECISOS: subcadenas cortas 8-15 chars.
+18. TEXTWRAP 70 OBLIGATORIO en toda lectura de codigo.
+19. ASSERTS SEPARADOS Y COUNT REAL antes de exigir count()==1.
+20. VALIDAR SCRIPTS VS JSON (json.loads vs node --check).
+21. BITACORA DE CONTINUIDAD: fecha, commit, tarea y siguiente.
+22. PUSH AUTOMATICO OBLIGATORIO con git push origin main.
+23. RESPALDO AUTOMATICO DE SESION en respaldo_protocolo_aroma.txt
+24. CIERRES CORTOS Y GESTION DE SCRIPTS (mismo count <script).
+25. ANCLAS DE TEXTO VISIBLE SIN CSS (prohibido style=...).
+26. PROHIBIDO EMOJIS EN ANCLAS.
+27. CONTADOR DE TURNOS Y REFRESH OBLIGATORIO en cada turno 8/8.
+28. LIMITE DE CORTE Y PRESERVACION DE SCRIPTS.
+29. CIERRE DE DIV POR BALANCEO EXACTO (<div vs </div>).
+30. ASSERT OBLIGATORIO DE INDICE 1 (s_pos != -1).
+31. ASSERT OBLIGATORIO DE INDICE 2 (e_pos != -1).
+32. VERIFICAR ESTADO EN DISCO TRAS FALLO.
+33. PROHIBIDO ADIVINAR NIVELES DE rfind('<div').
+34. ID UNICO POR PANEL (p_det/soc/may).
+35. CERO SUPOSICIONES SIN VERIFICACION.
+36. LECTURA, ANALISIS, AUDITORIA Y PRUEBA PREVIA OBLIGATORIA.
+37. CURSOR MOVIL EN REEMPLAZOS ITERATIVOS.
+38. CONTEO EXACTO DE IDENTIFICADORES EN AUDITORIA.
+39. LIMITE DE LONGITUD DINAMICO EN AUDITORIA.
+40. RESTAURACION INTEGRAL DE IDs HERMANOS.
+41. VALIDACION DE CONTEO LOCALIZADO EN AUDITORIA.
+42. CONTEO RELATIVO AL ESTADO BASE EN AUDITORIA.
+43. CONTEO DE TURNOS Y REFRESH AUTOMATICO EN 8/8.
+44. PROHIBIDO find('}') EN JS Y NODE --CHECK OBLIGATORIO.
+45. AUDITORIA DE ELEMENTOS EXISTENTES ANTES DE INSERTAR.
+46. PROHIBIDO ASUMIR ATRIBUTOS DE BOTON SIN LEER; usar window.location.assign en iOS/Android.
+
+
+47. AUDITORIA PREVIA DE DUPLICADOS Y CONTEO RELATIVO: Prohibido escribir assert h2.count(fn) == 1 sin imprimir antes todas las posiciones (POS 0 en adelante) de fn en el archivo base (Reglas 6, 7, 38 y 42).
+
+
+48. URLS COMPLETAS SIN FRAGMENTAR: Prohibido armar URLs con f-strings partidos; usar siempre el dominio completo verificado https://lafe.com.
+
+49. CERO REINTENTOS CON EL MISMO METODO: Si un metodo falla una vez (traductor navegador, red o entorno), prohibido repetir variantes; usar lectura local directa sin red ni URLs externas.
+
+50. CERO SUPOSICIONES EN REEMPLAZOS PY: localizar la linea exacta por ancla corta unica en splitlines(), extraer ind real y validar con compile(txt2,'<mem>','exec') antes de guardar.
+
+51. BLINDAJE DE CONTINUIDAD EN VIVO: Cada ejecucion sobrescribe
+
+54. AUDITORIA PREVIA DE ANCLA Y VERIFICACION DE REGLAS ANTES DE ENVIAR BLOQUE.
+
+55. AL FINALIZAR CADA ENTREGA, AJUSTE O MODULO, DISPARAR SIEMPRE files.download('index.html') PARA GUARDAR COPIA LOCAL Y SUBIR CON git push origin main.
+
+56. PROHIBIDO ADIVINAR SANGRIAS O ANCLAS EN PYTHON (USAR INDICE DE LINEA VERIFICADO) Y PROHIBIDO DAR POR CERRADO UN MODULO SIN PRUEBA REAL EN VIVO.
+
+57. PROHIBIDO ESCRIBIR URLS CON BARRAS LITERALES EN PYTHON; USAR SIEMPRE s = chr(47).
+
+58. PROHIBIDO ESCRIBIR ANCLAS MULTILINEA O CON ESPACIOS ADIVINADOS; USAR SIEMPRE REGEX CON \s* ACOTADA AL BLOQUE O INDICE DE LINEA VERIFICADO CON repr().
+
+59. PROHIBIDO USAR REGEX CON BARRAS INVERTIDAS AL COPIAR; LEER SIEMPRE CON repr() Y USAR SUBCADENA LITERAL EXACTA.
+
+60. PROHIBIDO AVANZAR AL SIGUIENTE MODULO SIN HABER CERRADO Y VERIFICADO EN VIVO EL MODULO ACTUAL.
+
+61. ANTES DE CUALQUIER git commit EN COLAB, EJECUTAR SIEMPRE git config user.email Y user.name PARA EVITAR CalledProcessError.
+
+61. ANTES DE CUALQUIER git commit EN COLAB, EJECUTAR git config user.email Y user.name.
+
+62. PROHIBIDO TRANSCRIBIR CADENAS DESDE CAPTURAS SIN VERIFICARLAS CON repr() (REGLA 54/59).
+
+63. PROHIBIDO USAR check=True EN git commit; CONFIGURAR SIEMPRE git user.email/user.name Y VALIDAR git status --porcelain ANTES.
+
+64. PROHIBIDO USAR INDICES CON CORCHETES DE CERO EN BLOQUES PARA COPIAR (SE PIERDEN EN MARKDOWN); USAR SIEMPRE .partition().
+
+65. CADA MODIFICACION O RESTAURACION DE index.html DEBE EJECUTAR SIEMPRE files.download('index.html') PARA DEJARLO ACTUALIZADO EN LA PC.
+68. ETIQUETAS DE RANKING SOLO EN DISPONIBLES REALES: En Aroma Parfums, a==0 es
+    DISPONIBLE y a==1 es AGOTADO. Prohibido asignar t10, tr, mv o cl a productos
+    agotados (a==1), prohibido usar orden alfabetico para Top 10 Semana y
+    prohibido incluir perfumeria arabe reciente dentro de Clasicas (cl).
+
+=== PUNTO EXACTO DE CONTINUIDAD ===
+FECHA HONDURAS: 2026-11-29 05:24:31 CST
+REPO: distribuidoramacr/Aroma-Parfums | BRANCH: main
+
+ESTADO VERIFICADO EN VIVO (distribuidoramacr.github.io/Aroma-Parfums/):
+- Inventario real intacto: 4,128 productos | 3,547 disponibles (a==0) | 581 agotados (a==1).
+- Botones activos en vivo: Top 10 Semana (t10), Top Tendencias (tr), Mas Vendidas (mv),
+  Clasicas (cl) mostrando exclusivamente productos disponibles (0 agotados mezclados).
+- Limpieza automatica de Service Worker (sw.js) integrada en index.html.
+
+PENDIENTES PARA LA PROXIMA SESION (EN ORDEN ESTRICTO Y CON AUTORIZACION PREVIA):
+1. [PENDIENTE] Refinar criterios de los 4 rankings (solo en disponibles a==0):
+   - Top 10 Semana (t10): 10 fragancias virales/iconicas variadas (Arabes + Disenador +
+     Nicho), corrigiendo el orden alfabetico actual que dejo solo letra A / Afnan.
+   - Top Tendencias (tr) y Mas Vendidas (mv): depurar palabras clave para dejar solo
+     fragancias con demanda real comprobada, sin flankers desconocidos.
+   - Clasicas (cl): excluir estrictamente toda la linea Arabe y dejar solo perfumes
+     consolidados de disenador/perfumeria tradicional.
+2. [PENDIENTE] Boton y articulos Proximamente (prx): auditar en solo lectura como esta
+   definido prx en index.html y commit 54eb1aa (2 articulos), habilitar boton de filtro
+   Proximamente y vincularlos.
+3. [PENDIENTE] Continuar con el orden del proyecto maestro (Modulo 2 Control de Red y
+   Semaforo, Modulo 3 Revision de pedidos/carrito, Modulo 4 Verificacion de paneles
+   administrativos en celular y PC).
