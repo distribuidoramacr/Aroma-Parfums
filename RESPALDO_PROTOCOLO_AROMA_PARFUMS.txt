@@ -1,0 +1,72 @@
+================================================================================
+PROTOCOLO MAESTRO Y RESPALDO COMPLETO — AROMA PARFUMS (DISTRIBUIDORA MACR)
+Actualizado: 2026-11-29 05:19:38 (Hora de Honduras)
+================================================================================
+
+REGLA #1 (PRIORIDAD MÁXIMA E INVIOLABLE — NO SALTARSE JAMÁS):
+- Este catálogo es propiedad exclusiva del usuario (Distribuidora MACR), NO de la IA.
+- Queda terminantemente PROHIBIDO restaurar versiones viejas (git checkout,
+  git reset o backups antiguos) ni modificar, sobrescribir o tocar absolutamente
+  NADA de lo que ya está hecho y funcionando en vivo (datos.js, index.html,
+  motor_sincronizacion.py, pendientes.json, disponibilidad, precios o módulos
+  activos) sin autorización explícita previa del usuario.
+
+REGLA #2 (AUDITORÍA DE SOLO LECTURA OBLIGATORIA):
+- Antes de proponer o ejecutar cualquier cambio, auditar siempre en modo
+  SOLO LECTURA (0 modificaciones en disco), mostrar el diagnóstico real y pedir
+  confirmación expresa antes de escribir cualquier archivo.
+
+REGLA #3 (LÓGICA REAL DE DISPONIBILIDAD EN ESTE SISTEMA):
+- En Aroma Parfums (index.html + datos.js):
+    * a == 0  --->  DISPONIBLE (muestra botón "Al carrito" / "Consultar stock")
+    * a == 1  --->  AGOTADO (muestra etiqueta roja "AGOTADO")
+- PROHIBIDO invertir esta lógica y PROHIBIDO asignar etiquetas de ranking
+  (t10, tr, mv, cl) a productos agotados (a == 1).
+
+REGLA #4 (VALIDACIÓN DE SINTAXIS Y CANDADO ANTES DE PUBLICAR):
+- Todo cambio en index.html debe validarse con "node --check" antes de guardar.
+- No hacer git push si los productos disponibles (a == 0) bajan de 2,500.
+- Generar scripts Python limpios sin corchetes de índice que puedan perderse al
+  copiar desde el chat (usar .pop(), tuple(), dict.get()).
+
+REGLA #5 (FORMATO Y ENTREGA):
+- Cuando el usuario pida respaldo o scripts, entregar código Python directo y
+  listo para ejecutar, sin rodeos ni suposiciones.
+
+--------------------------------------------------------------------------------
+ESTADO ACTUAL VERIFICADO EN VIVO (distribuidoramacr.github.io/Aroma-Parfums/):
+--------------------------------------------------------------------------------
+- Inventario activo intacto: 4,128 productos totales | 3,547 disponibles (a == 0)
+
+  | 581 agotados (a == 1) | 0 agotados etiquetados.
+- Interfaz operativa:
+    * Botones activos: Top 10 Semana (t10), Top Tendencias (tr),
+      Más Vendidas (mv), Clásicas (cl).
+    * Limpieza automática de Service Worker (sw.js) integrada en index.html.
+
+--------------------------------------------------------------------------------
+PLAN DE TRABAJO PENDIENTE PARA MAÑANA (ORDEN ESTRICTO):
+--------------------------------------------------------------------------------
+1. TOP 10 SEMANA (t10):
+   - Corregir el orden alfabético actual (que llenó los 10 cupos solo con letra A /
+     Afnan) por una selección variada de los 10 perfumes más virales/icónicos de
+     distintas casas (Árabes + Diseñador + Nicho) disponibles (a == 0).
+
+2. TOP TENDENCIAS (tr) Y MÁS VENDIDAS (mv):
+   - Depurar palabras clave demasiado amplias para dejar únicamente fragancias con
+     demanda real reconocida en Honduras y redes sociales, sin flankers desconocidos.
+
+3. CLÁSICAS (cl):
+   - Excluir estrictamente toda la línea Árabe (Lattafa, Armaf, Afnan, Al Haramain,
+     Arabiyat, Rasasi, Bharara, etc.) de "Clásicas".
+   - Dejar únicamente perfumes icónicos consolidados de diseñador/perfumería
+     tradicional (Chanel, Dior, Giorgio Armani, Carolina Herrera, Paco Rabanne,
+     Dolce & Gabbana, Calvin Klein, Versace, Hugo Boss, Issey Miyake, Cacharel,
+     Lancôme, Davidoff) que estén disponibles (a == 0).
+
+4. BOTÓN Y ARTÍCULOS "PRÓXIMAMENTE" (prx):
+   - Auditar en solo lectura cómo está configurado "prx" en index.html y en el
+     commit 54eb1aa (donde existen 2 productos con prx == 1).
+   - Habilitar visiblemente el botón de filtro "Próximamente" en la barra de
+     filtros y vincular sus productos correspondientes.
+================================================================================
