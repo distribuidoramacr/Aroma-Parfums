@@ -70,7 +70,7 @@ def main():
    tp=c.get('tipo','')
    if tp=='NUEVO':
     mx+=1;pf=int(ped.get(cid,c.get('p_sug',0)));kf=int(c.get('k_nuevo',0))
-    items.append({'id':mx,'n':c.get('n',''),'c':c.get('c',''),'l':c.get('l','DISENADOR'),'i':c.get('i',''),'k':kf,'p':pf,'s':m5a(kf+((pf-kf)*0.5)),'m':int(c.get('m_sug',0)),'a':0,'w':1,'o':0})
+    items.append({'id':mx,'n':c.get('n',''),'c':c.get('c',''),'l':c.get('l','DISENADOR'),'i':c.get('i',''),'k':kf,'p':pf,'s':m5a(kf+((pf-kf)*0.5)),'m':int(c.get('m_sug',0)),'a':0,'w':1,'o':0,'fc':int(time.time())})
    elif cid in mp:
     it=mp.get(cid)
     if tp=='DISP':it.update({'fc':int(time.time()),'a':int(c.get('a_nuevo',0))})
