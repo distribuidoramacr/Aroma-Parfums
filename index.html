@@ -598,7 +598,7 @@ window.cargarBuzonSync=function(){
       var lbl=document.getElementById('lblFechaSync');
       if(lbl){
         lbl.textContent=(window._syncData.fecha
-          ?'Ultima lectura: '+window._syncData.fecha.slice(0,16).replace('T',' ')
+          ?'Ultima lectura: '+(function(f){const ms=Date.parse(f);if(isNaN(ms))return f.slice(0,16).replace('T',' ');const d=new Date(ms-21600000);return d.toISOString().slice(0,16).replace('T',' ');})(window._syncData.fecha)
           :'Lunes 6:00 AM o Manual')+' | En espera: '+window._syncData.cambios.length;
       }
       if(typeof DATOS==='undefined'&&!window._tiendaDatosCache){

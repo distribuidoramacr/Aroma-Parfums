@@ -100,15 +100,18 @@ REGLA #0 (PRIORIDAD SUPREMA E INVIOLABLE - POR ENCIMA DE TODAS LAS DEMAS):
 72. PROHIBIDO PEDIR SUBIDA MANUAL A GITHUB: Toda entrega debe ejecutar automaticamente git push origin main (verificando EXIT CODE: 0) junto con files.download('index.html').
 73. VALIDACION OBLIGATORIA DE CONTEO ANTES DE ESCRIBIR datos.js: Verificar en memoria que el total de productos no cambie y que el numero de modificados sea exacto antes de guardar.
 74. CHECKLIST PRE-VUELO OBLIGATORIO: Verificar antes de cada bloque: (a) lectura previa hecha, (b) anclas ASCII verificadas con repr(), (c) textwrap 70, (d) node --check / compile = 0, (e) push + download.
+75. PROHIBIDO USAR .partition() EN CADENA PARA EXTRAER ANCLAS SIN LEER ANTES LA LINEA COMPLETA CON splitlines() Y repr(): Si no se tiene el indice de linea L0xxx impreso en pantalla, esta estrictamente prohibido emitir codigo de escritura, .replace(), git commit o git push.
+76. EJECUTAR SIEMPRE git pull --rebase origin main ANTES DE git push origin main: Como GitHub Actions hace commits automaticos al escanear, sincronizar siempre el remoto antes de empujar para evitar [rejected].
+76. SINCRONIZAR SIEMPRE CON EL REMOTO ANTES DE EMPUJAR.
+77. PROHIBIDO REUTILIZAR /content/repo_push CON git pull: Clonar siempre en limpio con rmtree + git clone --depth 1 usando token de userdata y GIT_TERMINAL_PROMPT=0 para evitar bloqueos en consola.
 
 === PUNTO EXACTO DE CONTINUIDAD ===
-FECHA HONDURAS: 2026-12-04 11:31:00 CST (REFRESH PROTOCOLO AFINADO REGLAS 0..74)
+FECHA HONDURAS: 2026-12-04 11:53:00 CST (HORA HONDURAS + REGLA 77 SUBIDAS)
 REPO: distribuidoramacr/Aroma-Parfums | BRANCH: main
-COMPLETADO Y VERIFICADO EN VIVO:
-- Modulo B: Botones 'Al carrito' y 'Consultar stock' ocultos SOLO en modo Admin 0312 (COSTO), activos en Mayorista y Socio Comercial.
-- Modulo A: Fecha DD/MM (fmtFc) en Subio, Bajo, Oferta, Nuevo y Agotado + orden cronologico por fecha de actualizacion (fc descendente) en los 5 filtros + timestamp fc automatico al aprobar NUEVO en motor_sincronizacion.py.
-- Ultimos 10 nuevos etiquetados con 03/12 en datos.js (4,221 productos intactos).
-- Protocolo Maestro afinado hasta Regla #74 y sincronizado en GitHub.
+COMPLETADO Y VERIFICADO:
+- Modulo B: Botones 'Al carrito' y 'Consultar stock' ocultos SOLO en modo Admin 0312 (COSTO).
+- Modulo A: Fecha DD/MM (fmtFc) en Subio, Bajo, Oferta, Nuevo y Agotado + orden cronologico por fecha de actualizacion en los 5 filtros + timestamp fc al aprobar NUEVO en motor_sincronizacion.py + ultimos 10 nuevos con 03/12.
+- Hora de Ultima lectura ajustada a Honduras (UTC-6) + Regla #77 subidas en GitHub.
 
 PENDIENTE EN ORDEN ESTRICTO (UN MODULO A LA VEZ):
-- Esperar indicacion del usuario sobre el siguiente modulo o ajuste a trabajar (con auditoria previa de solo lectura obligatoria).
+- Esperar indicacion del usuario sobre el siguiente modulo o ajuste a trabajar.
