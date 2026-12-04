@@ -69,7 +69,7 @@ const rawItems=Array.isArray(window.PRODUCTOS)?window.PRODUCTOS:[];const items=r
   const kwT=/yara|khamrah|bharara|hawas|9pm|club de nuit|baccarat|stronger with you|born in roma|kayali|pistachio|le male|scandal|good girl|libre|sauvage|eros|bad boy|my way|delina|layton|aventus|amber oud|asad|fakhar|eclaire|bianco|liquid brun|odyssey|turathi/i;
   const kwM=/nautica|yara|bharara|hawas|club de nuit|9pm|khamrah|sauvage|good girl|212|one million|invictus|eros|acqua di gio|bleu de chanel|la vie est belle|light blue|libre|born in roma|stronger|bad boy|scandal|le male|cloud|amber oud|asad|fakhar|oud mood|bright crystal|versace|dylan blue|explorer|legend|halloween|360|swiss army|starwalker|hugo/i;
   const kwC=/drakkar|azzaro|lapidus|acqua di gio|dolce|polo|tommy|fahrenheit|cool water|eternity|obsession|212|light blue|chanel|jadore|anais|issey|one million|invictus|la vie est belle|bleu de chanel|allure|terre|boss|hugo|ck one|nautica|aventus|irish tweed|silver mountain|club de nuit/i;
-  if(!disp.some(x=>x.tr===1)) disp.forEach(x=>{if(kwT.test(x.n||''))x.tr=1;});
+if(!disp.some(x=>x.tr===1)){const trP=disp.filter(x=>x.t10!==1&&kwT.test(x.n||''));trP.slice(0,24).forEach((x,i)=>{x.tr=1;x.rktr=i+1;});}
   if(!disp.some(x=>x.mv===1)) disp.filter(x=>kwM.test(x.n||'')).slice(0,85).forEach(x=>{x.mv=1;});
   if(!disp.some(x=>x.cl===1)) disp.forEach(x=>{if(kwC.test(x.n||''))x.cl=1;});
 const actT10=disp.filter(x=>x.t10===1).sort((a,b)=>(a.rk10||99)-(b.rk10||99));
@@ -91,7 +91,7 @@ function applyFilters(){
   if(selectedBadge==="TOP10"||selectedBadge==="TENDENCIAS"||selectedBadge==="MAS_VENDIDAS"||selectedBadge==="CLASICAS"){
     const keyMap={TOP10:"t10",TENDENCIAS:"tr",MAS_VENDIDAS:"mv",CLASICAS:"cl"};
     const fk=keyMap[selectedBadge];
-    filtered=items.filter(x=>!x.a && x[fk]===1);if(selectedBadge==='TOP10'){filtered.sort((a,b)=>(a.rk10||99)-(b.rk10||99));filtered=filtered.slice(0,12);}
+    filtered=items.filter(x=>!x.a && x[fk]===1);if(selectedBadge==='TOP10'){filtered.sort((a,b)=>(a.rk10||99)-(b.rk10||99));filtered=filtered.slice(0,12);}if(selectedBadge==='TENDENCIAS'){filtered.sort((a,b)=>(a.rktr||99)-(b.rktr||99));filtered=filtered.slice(0,24);}
     visibleCount=60;
     renderGrid();
     return;
