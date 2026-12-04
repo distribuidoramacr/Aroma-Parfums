@@ -1,3 +1,4 @@
+import time
 import math
 import os,sys,json,re,math,time
 from urllib.request import urlopen,Request
@@ -72,11 +73,11 @@ def main():
     items.append({'id':mx,'n':c.get('n',''),'c':c.get('c',''),'l':c.get('l','DISENADOR'),'i':c.get('i',''),'k':kf,'p':pf,'s':m5a(kf+((pf-kf)*0.5)),'m':int(c.get('m_sug',0)),'a':0,'w':1,'o':0})
    elif cid in mp:
     it=mp.get(cid)
-    if tp=='DISP':it.update({'a':int(c.get('a_nuevo',0))})
+    if tp=='DISP':it.update({'fc':int(time.time()),'a':int(c.get('a_nuevo',0))})
     elif tp in('SUBIO','BAJO','OFERTA'):
      kf=int(c.get('k_nuevo',it.get('k',0)));pf=int(ped.get(cid,c.get('p_sug',it.get('p',0))));sf=m5a(kf+((pf-kf)*0.5));mf=int(c.get('m_sug',it.get('m',0)))
      pa_v=int(c.get('p_ant',it.get('p',pf)));sv_v=pf-pa_v
-     it.update({'k':kf,'p':pf,'s':sf,'m':mf,'sv':sv_v,'o':(1 if (tp in ('BAJO','OFERTA') and sv_v>0) else 0),'w':0})
+     it.update({'fc':int(time.time()),'k':kf,'p':pf,'s':sf,'m':mf,'sv':sv_v,'o':(1 if (tp in ('BAJO','OFERTA') and sv_v>0) else 0),'w':0})
      if tp=='SUBIO' or sv_v<=0:it.update({'o':0,'ds':0,'dm':0,'df':0,'sv':0})
      elif sv_v>0:it.update({'d':abs(sv_v),'ds':max(0,int(c.get('s_ant',sf))-sf),'dm':max(0,int(c.get('m_ant',mf))-mf),'df':abs(int(c.get('diff',0)))})
   open('datos.js','w',encoding='utf-8').write(a+'='+json.dumps(items,ensure_ascii=False,separators=(',',':'))+';\n')
