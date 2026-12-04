@@ -91,7 +91,7 @@ function applyFilters(){
   if(selectedBadge==="TOP10"||selectedBadge==="TENDENCIAS"||selectedBadge==="MAS_VENDIDAS"||selectedBadge==="CLASICAS"){
     const keyMap={TOP10:"t10",TENDENCIAS:"tr",MAS_VENDIDAS:"mv",CLASICAS:"cl"};
     const fk=keyMap[selectedBadge];
-    filtered=items.filter(x=>!x.a && x[fk]===1);if(selectedBadge==='TOP10'){filtered.sort((a,b)=>(a.rk10||99)-(b.rk10||99));filtered=filtered.slice(0,12);}if(selectedBadge==='TENDENCIAS'){filtered.sort((a,b)=>(a.rktr||99)-(b.rktr||99));filtered=filtered.slice(0,24);}
+    const q=searchQuery.toLowerCase().trim();filtered=items.filter(x=>!x.a && x[fk]===1&&(!q||(x.n&&x.n.toLowerCase().includes(q))||(x.c&&x.c.toLowerCase().includes(q)))&&(selectedBrand==='ALL'||x.c===selectedBrand)&&(selectedLine==='ALL'||(x.l||'').toUpperCase().replace('Á','A')===selectedLine.toUpperCase().replace('Á','A')));if(selectedGender!=='ALL'){filtered=filtered.filter(p=>{const gn=(p.n||'').toUpperCase();const gR=p.g||(gn.includes('(H)')||gn.includes('HOMBRE')?'H':gn.includes('(M)')||gn.includes('MUJER')?'M':gn.includes('(U)')||gn.includes('UNISEX')?'U':'');return gR===selectedGender;});}if(selectedBadge==='TOP10'){filtered.sort((a,b)=>(a.rk10||99)-(b.rk10||99));filtered=filtered.slice(0,12);}if(selectedBadge==='TENDENCIAS'){filtered.sort((a,b)=>(a.rktr||99)-(b.rktr||99));filtered=filtered.slice(0,24);}
     visibleCount=60;
     renderGrid();
     return;
