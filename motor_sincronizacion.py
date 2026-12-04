@@ -45,6 +45,29 @@ def calc(k,lin,ven,plf):
   m=m5c(k+50) if(k<700 and('ADIDAS'in v or 'CUBA'in v))else(m5c(k+75) if(k<700 and any(z in v for z in('ANTONIO BANDERAS','NAUTICA','BENETTON','PERRY ELLIS','GUESS','PARIS HILTON')))else m5c(k+150))
   ps=m5c(k+395);p=m5c(plf-10) if plf>ps else ps
  return p,m5a(k+((p-k)*0.5)),m
+def recalcular_top_semana(items):
+    for it in items:
+        it.pop('t10', None)
+        it.pop('rk10', None)
+    disp = [it for it in items if int(it.get('a', 0)) == 0]
+    disp.sort(key=lambda x: (int(x.get('fc', 0)), 1 if x.get('o')==1 else 0, 1 if x.get('tr')==1 else 0), reverse=True)
+    elegidos, marcas = [], set()
+    for it in disp:
+        if len(elegidos) >= 12: break
+        mc = (it.get('c') or '').strip().upper()
+        if mc and mc not in marcas:
+            it['t10'] = 1
+            it['rk10'] = len(elegidos) + 1
+            elegidos.append(it)
+            marcas.add(mc)
+    for it in disp:
+        if len(elegidos) >= 12: break
+        if it.get('t10') != 1:
+            it['t10'] = 1
+            it['rk10'] = len(elegidos) + 1
+            elegidos.append(it)
+    return elegidos
+
 def main():
  modo=sys.argv.pop(1) if len(sys.argv)>1 else 'escanear'
  a,d=open('datos.js',encoding='utf-8').read().split('=',1)
@@ -81,7 +104,8 @@ def main():
      if tp=='SUBIO':it.update({'o':0,'ds':0,'dm':0,'df':0,'sv':abs(sv_v) if sv_v!=0 else 1})
      elif tp in ('BAJO','OFERTA'):it.update({'o':(1 if tp=='OFERTA' else 0),'sv':-abs(sv_v) if sv_v!=0 else -1})
      elif sv_v>0:it.update({'d':abs(sv_v),'ds':max(0,int(c.get('s_ant',sf))-sf),'dm':max(0,int(c.get('m_ant',mf))-mf),'df':abs(int(c.get('diff',0)))})
-  open('datos.js','w',encoding='utf-8').write(a+'='+json.dumps(items,ensure_ascii=False,separators=(',',':'))+';\n')
+  recalcular_top_semana(items)
+    open('datos.js','w',encoding='utf-8').write(a+'='+json.dumps(items,ensure_ascii=False,separators=(',',':'))+';\n')
   pend.update({'cambios':list(c for c in pend.get('cambios',list()) if str(c.get('id') or c.get('n') or '').strip() not in sids)})
   json.dump(pend,open('pendientes.json','w',encoding='utf-8'),ensure_ascii=False,indent=2)
   return

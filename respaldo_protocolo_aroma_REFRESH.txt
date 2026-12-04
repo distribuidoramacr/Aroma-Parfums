@@ -104,14 +104,19 @@ REGLA #0 (PRIORIDAD SUPREMA E INVIOLABLE - POR ENCIMA DE TODAS LAS DEMAS):
 76. EJECUTAR SIEMPRE git pull --rebase origin main ANTES DE git push origin main: Como GitHub Actions hace commits automaticos al escanear, sincronizar siempre el remoto antes de empujar para evitar [rejected].
 76. SINCRONIZAR SIEMPRE CON EL REMOTO ANTES DE EMPUJAR.
 77. PROHIBIDO REUTILIZAR /content/repo_push CON git pull: Clonar siempre en limpio con rmtree + git clone --depth 1 usando token de userdata y GIT_TERMINAL_PROMPT=0 para evitar bloqueos en consola.
+78. PROHIBIDO RECONSTRUIR URLs EXTERNAS A MANO EN COLAB: Leer siempre archivos locales ya capturados y envolver lecturas externas en try/except.
+79. PROHIBIDO .replace() MULTILINEA Y assert CRUDOS: Toda edicion en index.html debe hacerse por indice exacto de linea verificada o subcadena exacta de una linea.
+80. PROHIBIDO HARDCODEAR INDICES FIJOS (lineas[74]): Localizar siempre el indice real dinamicamente buscando la ancla corta unica en enumerate(lineas) y verificar idx != -1 antes de editar.
 
 === PUNTO EXACTO DE CONTINUIDAD ===
-FECHA HONDURAS: 2026-12-04 11:53:00 CST (HORA HONDURAS + REGLA 77 SUBIDAS)
+FECHA HONDURAS: 2026-12-04 12:36:00 CST (MODULO 1 TOP DE LA SEMANA 12 ROTATIVOS + REGLAS 78-80)
 REPO: distribuidoramacr/Aroma-Parfums | BRANCH: main
 COMPLETADO Y VERIFICADO:
 - Modulo B: Botones 'Al carrito' y 'Consultar stock' ocultos SOLO en modo Admin 0312 (COSTO).
-- Modulo A: Fecha DD/MM (fmtFc) en Subio, Bajo, Oferta, Nuevo y Agotado + orden cronologico por fecha de actualizacion en los 5 filtros + timestamp fc al aprobar NUEVO en motor_sincronizacion.py + ultimos 10 nuevos con 03/12.
-- Hora de Ultima lectura ajustada a Honduras (UTC-6) + Regla #77 subidas en GitHub.
+- Modulo A: Fecha DD/MM (fmtFc) en Subio, Bajo, Oferta, Nuevo y Agotado + orden cronologico por fc + timestamp fc en NUEVO + ultimos 10 nuevos con 03/12 + hora Honduras UTC-6 en Ultima lectura.
+- Modulo 1 (Top de la Semana): Renombrado a 'Top de la Semana' (sin numero fijo), tope de 12 perfumes disponibles (a==0) de casas distintas ordenados por ranking real (rk10, nunca A-Z) y automatizado en motor_sincronizacion.py.
 
 PENDIENTE EN ORDEN ESTRICTO (UN MODULO A LA VEZ):
-- Esperar indicacion del usuario sobre el siguiente modulo o ajuste a trabajar.
+- Modulo 2: Top Tendencias (tr) -> auditar y limpiar exceso de 770 etiquetas.
+- Modulo 3: Mas Vendidas (mv) -> auditar y depurar.
+- Modulo 4: Clasicas (cl) -> auditar y excluir perfumeria arabe reciente.
