@@ -97,12 +97,12 @@ REGLA #0 (PRIORIDAD SUPREMA E INVIOLABLE - POR ENCIMA DE TODAS LAS DEMAS):
 69. PROHIBIDO COPIAR EMOJIS O COMILLAS DE UNA CAPTURA PARA USAR COMO ANCLA: Localizar siempre por ancla ASCII pura sin emojis y validar conteo antes de reemplazar.
 
 === PUNTO EXACTO DE CONTINUIDAD ===
-FECHA HONDURAS: 2026-12-04 11:25:00 CST (MODULOS A Y B COMPLETOS + REGLA 69)
+FECHA HONDURAS: 2026-12-04 11:26:00 CST (MODULOS A Y B + 10 NUEVOS 03/12 COMPLETOS)
 REPO: distribuidoramacr/Aroma-Parfums | BRANCH: main
 COMPLETADO Y VERIFICADO:
 - Modulo B: Botones 'Al carrito' y 'Consultar stock' ocultos SOLO en modo Admin 0312 (COSTO).
-- Modulo A completo: Fecha DD/MM (fmtFc) en Subio, Bajo, Oferta, Nuevo y Agotado + orden cronologico por fecha de actualizacion (fc descendente) en Subio, Bajo, Ofertas, Nuevos y Agotados + timestamp fc grabado al aprobar NUEVO en motor_sincronizacion.py.
-- Regla #69 incorporada al Protocolo Maestro.
+- Modulo A: Fecha DD/MM (fmtFc) en Subio, Bajo, Oferta, Nuevo y Agotado + orden cronologico por fecha de actualizacion (fc descendente) en los 5 filtros + timestamp fc al aprobar NUEVO en motor_sincronizacion.py.
+- Ultimos 10 nuevos de ayer (id 84..93) etiquetados con fecha 03/12 en datos.js.
 
 PENDIENTE EN ORDEN ESTRICTO:
 - Verificar visualmente en vivo tras Ctrl+Shift+R y continuar con el siguiente modulo del usuario.
