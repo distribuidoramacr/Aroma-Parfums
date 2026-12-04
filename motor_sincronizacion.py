@@ -1,3 +1,4 @@
+import math
 import os,sys,json,re,math,time
 from urllib.request import urlopen,Request
 def m5a(v):return int(math.ceil(v/5.0)*5)
@@ -104,7 +105,7 @@ def main():
    if abs(df)/float(ka)>0.40:continue
    if df>=20:
     ps,ss,ms=calc(kn,lin,it.get('c',''),lv.get('p_lafe',0))
-    cmb.append({'id':iid,'tipo':'SUBIO','n':it.get('n',''),'c':it.get('c',''),'l':lin,'i':it.get('i',''),'k_ant':ka,'k_nuevo':kn,'diff':df,'p_ant':it.get('p',0),'p_sug':ps,'s_sug':ss,'m_sug':ms})
+    cmb.append({'id':iid,'tipo':'SUBIO','n':it.get('n',''),'c':it.get('c',''),'l':lin,'i':it.get('i',''),'k_ant':ka,'k_nuevo':kn,'diff':df,'p_ant':it.get('p',0),'p_sug':ps,'s_sug':(math.ceil((kn+250)/5)*5 if 'arabe' in str(lin).lower() else math.ceil((kn*1.145)/5)*5),'m_sug':(math.ceil((kn+120)/5)*5 if 'arabe' in str(lin).lower() else math.ceil((kn*1.05)/5)*5)})
    elif df<=-100:
     pa,rb=int(it.get('p',0)),abs(df);pof=150 if pa>=1600 else 100
     if rb<pof:continue
@@ -117,6 +118,6 @@ def main():
   lin=linea_c(lv.get('c',''),lv.get('n',''))
   if norm(lv.get('c','')) not in casas_ok and lin=='DISENADOR':continue
   ps,ss,ms=calc(lv.get('k',0),lin,lv.get('c',''),lv.get('p_lafe',0))
-  cmb.append({'id':'NEW_'+str(ix),'tipo':'NUEVO','n':lv.get('n',''),'c':lv.get('c',''),'l':lin,'i':lv.get('i',''),'k_nuevo':lv.get('k',0),'p_lafe':lv.get('p_lafe',0),'p_sug':ps,'s_sug':ss,'m_sug':ms});ix+=1
+  cmb.append({'id':'NEW_'+str(ix),'tipo':'NUEVO','n':lv.get('n',''),'c':lv.get('c',''),'l':lin,'i':lv.get('i',''),'k_nuevo':lv.get('k',0),'p_lafe':lv.get('p_lafe',0),'p_sug':ps,'s_sug':(math.ceil((kn+250)/5)*5 if 'arabe' in str(lin).lower() else math.ceil((kn*1.145)/5)*5),'m_sug':(math.ceil((kn+120)/5)*5 if 'arabe' in str(lin).lower() else math.ceil((kn*1.05)/5)*5)});ix+=1
  json.dump({'fecha':os.popen('date -u +%Y-%m-%dT%H:%M:%SZ').read().strip(),'cambios':cmb},open('pendientes.json','w',encoding='utf-8'),ensure_ascii=False,indent=2)
 if __name__=='__main__':main()
