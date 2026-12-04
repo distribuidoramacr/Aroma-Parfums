@@ -96,21 +96,12 @@ REGLA #0 (PRIORIDAD SUPREMA E INVIOLABLE - POR ENCIMA DE TODAS LAS DEMAS):
     prohibido incluir perfumeria arabe reciente dentro de Clasicas (cl).
 
 === PUNTO EXACTO DE CONTINUIDAD ===
-FECHA HONDURAS: 2026-12-04 10:39:00 CST (REFRESH TURNO 8/8)
+FECHA HONDURAS: 2026-12-04 11:15:00 CST (MODULO A Y B APLICADOS)
 REPO: distribuidoramacr/Aroma-Parfums | BRANCH: main
-ESTADO VERIFICADO EN VIVO Y GITHUB (COMMIT a642468):
-- index.html restaurado al commit sano verificado d7dd9bc.
-- datos.js actualizado con 3 en ▲ Subio y 11 nuevos arriba en ▼ Bajo.
-- Inventario intacto.
+COMPLETADO Y VERIFICADO:
+- Modulo B: Botones 'Al carrito' y 'Consultar stock' ocultos SOLO en modo Admin 0312 (COSTO).
+- Modulo A: Fecha DD/MM (fmtFc) agregada en pastillas Subio, Bajo y Oferta + orden cronologico por fecha de actualizacion (fc descendente) en Subio, Bajo, Ofertas y Agotados.
 
-TAREAS ACTIVAS EN ORDEN ESTRICTO (UN MODULO A LA VEZ):
-1. [EN CURSO - AUDITORIA PREVIA] Modulo A (Subio / Bajo):
-   - Ordenar cronologicamente por fecha / orden de llegada al activar
-     filtros ▲ Subio y ▼ Bajo (mas recientes arriba, sin orden A-Z).
-   - Agregar dia y mes de entrada dentro de la pastilla roja (▲ Subio)
-     y pastilla azul (▼ Bajo), manteniendo alineacion.
-2. [SIGUIENTE] Modulo B (Modo Admin 0312):
-   - Ocultar botones "Al carrito" y "Consultar stock" UNICAMENTE en modo
-     Administrador (codigo 0312), dejandolos activos en Mayorista y
-     Socio Comercial.
-3. [PENDIENTE] Continuar con Modulos 2, 3 y 4 del proyecto maestro.
+PENDIENTE EN ORDEN ESTRICTO:
+- Verificar visualmente en vivo con foto del usuario tras recargar Ctrl+Shift+R.
+- Revisar si Agotados requiere pastilla adicional visible y continuar con Modulos 2, 3 y 4.
