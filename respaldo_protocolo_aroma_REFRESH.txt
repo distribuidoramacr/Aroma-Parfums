@@ -96,26 +96,21 @@ REGLA #0 (PRIORIDAD SUPREMA E INVIOLABLE - POR ENCIMA DE TODAS LAS DEMAS):
     prohibido incluir perfumeria arabe reciente dentro de Clasicas (cl).
 
 === PUNTO EXACTO DE CONTINUIDAD ===
-FECHA HONDURAS: 2026-11-29 05:24:31 CST
+FECHA HONDURAS: 2026-12-04 10:39:00 CST (REFRESH TURNO 8/8)
 REPO: distribuidoramacr/Aroma-Parfums | BRANCH: main
+ESTADO VERIFICADO EN VIVO Y GITHUB (COMMIT a642468):
+- index.html restaurado al commit sano verificado d7dd9bc.
+- datos.js actualizado con 3 en ▲ Subio y 11 nuevos arriba en ▼ Bajo.
+- Inventario intacto.
 
-ESTADO VERIFICADO EN VIVO (distribuidoramacr.github.io/Aroma-Parfums/):
-- Inventario real intacto: 4,128 productos | 3,547 disponibles (a==0) | 581 agotados (a==1).
-- Botones activos en vivo: Top 10 Semana (t10), Top Tendencias (tr), Mas Vendidas (mv),
-  Clasicas (cl) mostrando exclusivamente productos disponibles (0 agotados mezclados).
-- Limpieza automatica de Service Worker (sw.js) integrada en index.html.
-
-PENDIENTES PARA LA PROXIMA SESION (EN ORDEN ESTRICTO Y CON AUTORIZACION PREVIA):
-1. [PENDIENTE] Refinar criterios de los 4 rankings (solo en disponibles a==0):
-   - Top 10 Semana (t10): 10 fragancias virales/iconicas variadas (Arabes + Disenador +
-     Nicho), corrigiendo el orden alfabetico actual que dejo solo letra A / Afnan.
-   - Top Tendencias (tr) y Mas Vendidas (mv): depurar palabras clave para dejar solo
-     fragancias con demanda real comprobada, sin flankers desconocidos.
-   - Clasicas (cl): excluir estrictamente toda la linea Arabe y dejar solo perfumes
-     consolidados de disenador/perfumeria tradicional.
-2. [PENDIENTE] Boton y articulos Proximamente (prx): auditar en solo lectura como esta
-   definido prx en index.html y commit 54eb1aa (2 articulos), habilitar boton de filtro
-   Proximamente y vincularlos.
-3. [PENDIENTE] Continuar con el orden del proyecto maestro (Modulo 2 Control de Red y
-   Semaforo, Modulo 3 Revision de pedidos/carrito, Modulo 4 Verificacion de paneles
-   administrativos en celular y PC).
+TAREAS ACTIVAS EN ORDEN ESTRICTO (UN MODULO A LA VEZ):
+1. [EN CURSO - AUDITORIA PREVIA] Modulo A (Subio / Bajo):
+   - Ordenar cronologicamente por fecha / orden de llegada al activar
+     filtros ▲ Subio y ▼ Bajo (mas recientes arriba, sin orden A-Z).
+   - Agregar dia y mes de entrada dentro de la pastilla roja (▲ Subio)
+     y pastilla azul (▼ Bajo), manteniendo alineacion.
+2. [SIGUIENTE] Modulo B (Modo Admin 0312):
+   - Ocultar botones "Al carrito" y "Consultar stock" UNICAMENTE en modo
+     Administrador (codigo 0312), dejandolos activos en Mayorista y
+     Socio Comercial.
+3. [PENDIENTE] Continuar con Modulos 2, 3 y 4 del proyecto maestro.
