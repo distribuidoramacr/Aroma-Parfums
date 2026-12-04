@@ -95,3 +95,6 @@ COMPLETADO Y VERIFICADO EN VIVO (CON CAPTURAS):
 PENDIENTE AL RETOMAR:
 1. Sincronizar la barra flotante inferior del carrito ('1 perfumes • Total: L ...') para que reste también descOf (igual que cartTotalModal).
 2. Siguiente módulo comercial a elección del usuario.
+
+=== MODULO 1 (2026-12-04 22:50) ===
+Base=4223 | TR=24 | MV=448
