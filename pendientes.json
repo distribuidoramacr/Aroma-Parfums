@@ -102,21 +102,6 @@
       "detalle": "Agotado en La Fe"
     },
     {
-      "id": "HUGO BOSS BOTTLED MEN EDT 200ML (H)",
-      "tipo": "SUBIO",
-      "n": "HUGO BOSS BOTTLED MEN EDT 200ML (H)",
-      "c": "HUGO BOSS",
-      "l": "Diseñador",
-      "i": "https://www.tiendalafe.com/cdn/shop/products/737052189765.jpg?v=1628020720&width=800&format=webp",
-      "k_ant": 1790,
-      "k_nuevo": 2000,
-      "diff": 210,
-      "p_ant": 2215,
-      "p_sug": 2490,
-      "s_sug": 2290,
-      "m_sug": 2100
-    },
-    {
       "id": "ISSEY MIYAKE LE SEL D ISSEY EDT 100ML (H)",
       "tipo": "DISP",
       "n": "ISSEY MIYAKE LE SEL D ISSEY EDT 100ML (H)",
@@ -155,56 +140,6 @@
       "i": "https://www.tiendalafe.com/cdn/shop/files/Disenosintitulo-2026-07-22T173827.660.png?v=1784763512&width=800&format=webp",
       "a_nuevo": 1,
       "detalle": "Agotado en La Fe"
-    },
-    {
-      "id": "TOM FORD COSTA AZZURRA EDP 100ML (U)",
-      "tipo": "DISP",
-      "n": "TOM FORD COSTA AZZURRA EDP 100ML (U)",
-      "c": "TOM FORD",
-      "l": "Nicho",
-      "i": "https://www.tiendalafe.com/cdn/shop/files/888066117470.png?v=1785608687&width=800&format=webp",
-      "a_nuevo": 0,
-      "detalle": "Disponible de nuevo"
-    },
-    {
-      "id": "TOM FORD COSTA AZZURRA EDP 100ML (U)",
-      "tipo": "SUBIO",
-      "n": "TOM FORD COSTA AZZURRA EDP 100ML (U)",
-      "c": "TOM FORD",
-      "l": "Nicho",
-      "i": "https://www.tiendalafe.com/cdn/shop/files/888066117470.png?v=1785608687&width=800&format=webp",
-      "k_ant": 5600,
-      "k_nuevo": 5700,
-      "diff": 100,
-      "p_ant": 6990,
-      "p_sug": 7115,
-      "s_sug": 6530,
-      "m_sug": 5985
-    },
-    {
-      "id": "TOM FORD TOBACCO VANILLE EDP 50ML (U)",
-      "tipo": "DISP",
-      "n": "TOM FORD TOBACCO VANILLE EDP 50ML (U)",
-      "c": "TOM FORD",
-      "l": "Nicho",
-      "i": "https://www.tiendalafe.com/cdn/shop/files/888066000512.png?v=1790194359&width=800&format=webp",
-      "a_nuevo": 0,
-      "detalle": "Disponible de nuevo"
-    },
-    {
-      "id": "TOM FORD TOBACCO VANILLE EDP 50ML (U)",
-      "tipo": "SUBIO",
-      "n": "TOM FORD TOBACCO VANILLE EDP 50ML (U)",
-      "c": "TOM FORD",
-      "l": "Nicho",
-      "i": "https://www.tiendalafe.com/cdn/shop/files/888066000512.png?v=1790194359&width=800&format=webp",
-      "k_ant": 7200,
-      "k_nuevo": 7400,
-      "diff": 200,
-      "p_ant": 8990,
-      "p_sug": 9240,
-      "s_sug": 8475,
-      "m_sug": 7770
     },
     {
       "id": "UNITED COLORS OF BENETTON SISTERLAND PINK RASPBERRY EDT 80ML (M)",
