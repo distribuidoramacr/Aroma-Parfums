@@ -711,22 +711,13 @@ window.renderSyncAdmin=function(){
       ?('Costo: L '+kAnt+'<br>Detalle: L '+pAnt+'<br>Socio: L '+sAnt+'<br>Mayor: L '+mAnt+'<br>Estado: '+(act.a===1?'Agotado':'Disponible'))
       :'Producto nuevo<br>(Aun no existe en Mi Tienda)';
     var nvK=(c.k_nuevo!=null?Number(c.k_nuevo):kAnt);
-    var nvD=(c.p_sug!=null?Number(c.p_sug):pAnt);
-    var nvS=(c.s_sug!=null?Number(c.s_sug):sAnt);
-    var nvM=(c.m_sug!=null?Number(c.m_sug):mAnt);
+    var calcN=(typeof window._calcPreciosAroma==='function')?window._calcPreciosAroma(nvK,c.lin||(act?act.l:'')):null;
+    var nvD=(c.p_sug!=null?Number(c.p_sug):(calcN?calcN.p:pAnt));
+    var nvS=(c.s_sug!=null&&Number(c.s_sug)!==sAnt?Number(c.s_sug):(calcN&&nvK!==kAnt?calcN.s:sAnt));
+    var nvM=(c.m_sug!=null&&Number(c.m_sug)!==mAnt?Number(c.m_sug):(calcN&&nvK!==kAnt?calcN.m:mAnt));
     var nvA=(tp==='DISP'?(c.a_nuevo===1?'Agotado':'Disponible'):(act&&act.a===1?'Agotado':'Disponible'));
     var dk=nvK-kAnt;var dkStr=(dk>0?' (+L '+dk+')':(dk<0?' (-L '+Math.abs(dk)+')':''));
-    var dp=nvD-pAnt;var dpStr=(dp>0?' (+L '+dp+')':(dp<0?' (-L '+Math.abs(dp)+')':''));
-    var ds=nvS-sAnt;var dsStr=(ds>0?' (+L '+ds+')':(ds<0?' (-L '+Math.abs(ds)+')':''));
-    var bannerDif='';
-    if(act&&dp!==0){
-      var bgB=dp>0?'#fef2f2':'#ecfdf5';var clB=dp>0?'#b91c1c':'#047857';var bdB=dp>0?'#fecaca':'#a7f3d0';
-      var icoB=dp>0?'SUBIO +L '+dp:'BAJO -L '+Math.abs(dp);
-      bannerDif='<div style="grid-column:1/-1;background:'+bgB+';color:'+clB+';border:1px solid '+bdB+';border-radius:7px;padding:6px 10px;font-weight:800;font-size:12px;text-align:center;">'+icoB+' en Detalle (Antes: L '+pAnt+' -> Nuevo: L '+nvD+')'+(dk!==0?' | Costo: '+(dk>0?'+L '+dk:'-L '+Math.abs(dk)):'')+'</div>';
-    }else if(tp==='DISP'){
-      bannerDif='<div style="grid-column:1/-1;background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:7px;padding:6px 10px;font-weight:800;font-size:12px;text-align:center;">CAMBIO DE DISPONIBILIDAD: '+nvA.toUpperCase()+'</div>';
-    }
-    var nvTxt='Costo: L '+nvK+dkStr+'<br>Detalle: L '+nvD+dpStr+'<br>Socio: L '+nvS+dsStr+'<br>Mayor: L '+nvM+'<br>Estado: '+nvA;
+    var nvTxt='Costo: L '+nvK+dkStr+'<br>Detalle: L '+nvD+'<br>Socio: L '+nvS+'<br>Mayor: L '+nvM+'<br>Estado: '+nvA;
     html+='<div style="padding:9px;border:1px solid #e2e8f0;border-radius:10px;margin-bottom:6px;background:#fff;">'
       +'<div style="display:flex;align-items:flex-start;gap:8px;">'
       +'<input type="checkbox" '+chk+' data-sid="'+id+'" onchange="toggleItemSync(this)" style="margin-top:3px;cursor:pointer;">'+(c.i||(act&&act.i)?'<img src="'+(c.i||(act&&act.i))+'" onclick="window.verZoomSync(this.src)" title="Clic para ampliar" style="width:38px;height:38px;cursor:zoom-in;object-fit:contain;border-radius:6px;border:1px solid #e2e8f0;background:#fff;flex-shrink:0;" onerror="this.style.display=\'none\'">':'')
@@ -738,8 +729,7 @@ window.renderSyncAdmin=function(){
       +'color:#1e1b4b;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap;">Comparar</button></div>'
       +'<div id="comp_'+cid+'" style="display:none;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;'
       +'padding:8px;border-radius:8px;background:#f8fafc;border:1px solid #e2e8f0;font-size:11px;">'
-      +bannerDif
-+'<div style="background:#fff;padding:7px;border-radius:7px;border:1px solid #e2e8f0;">'
+      +'<div style="background:#fff;padding:7px;border-radius:7px;border:1px solid #e2e8f0;">'
       +'<div style="font-weight:800;color:#334155;margin-bottom:3px;">Mi Tienda</div>'
       +'<div style="color:#475569;line-height:1.45;">'+(act&&act.i?'<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;"><div style="width:100%;">'+miTxt+'</div><img src="'+act.i+'" onclick="window.verZoomSync(this.src)" title="Clic para ampliar" onclick="window.verZoomSync(this.src)" title="Clic para ampliar" style="width:48px;height:48px;cursor:zoom-in;object-fit:contain;border-radius:8px;border:1px solid #e2e8f0;background:#fff;flex-shrink:0;cursor:zoom-in;" onerror="this.style.display=\'none\'"></div>':miTxt)+'</div></div>'
       +'<div style="background:#eef2ff;padding:7px;border-radius:7px;border:1px solid #c7d2fe;">'
