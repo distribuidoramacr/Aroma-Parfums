@@ -50,22 +50,35 @@ def recalcular_top_semana(items):
         it.pop('t10', None)
         it.pop('rk10', None)
     disp = [it for it in items if int(it.get('a', 0)) == 0]
-    disp.sort(key=lambda x: (int(x.get('fc', 0)), 1 if x.get('o')==1 else 0, 1 if x.get('tr')==1 else 0), reverse=True)
-    elegidos, marcas = [], set()
-    for it in disp:
-        if len(elegidos) >= 12: break
-        mc = (it.get('c') or '').strip().upper()
-        if mc and mc not in marcas:
-            it['t10'] = 1
-            it['rk10'] = len(elegidos) + 1
-            elegidos.append(it)
-            marcas.add(mc)
-    for it in disp:
-        if len(elegidos) >= 12: break
-        if it.get('t10') != 1:
-            it['t10'] = 1
-            it['rk10'] = len(elegidos) + 1
-            elegidos.append(it)
+    def es_arabe(x):
+        ln = (x.get('l') or '').upper()
+        return 'ARAB' in ln or 'ÁRAB' in ln
+    arabes = [x for x in disp if es_arabe(x)]
+    diseno = [x for x in disp if not es_arabe(x)]
+    clave = lambda x: (int(x.get('fc', 0)), 1 if x.get('o')==1 else 0, 1 if x.get('tr')==1 else 0, 1 if x.get('mv')==1 else 0)
+    arabes.sort(key=clave, reverse=True)
+    diseno.sort(key=clave, reverse=True)
+    def tomar_6(lista):
+        res, marcas = [], set()
+        for it in lista:
+            if len(res) >= 6: break
+            mc = (it.get('c') or '').strip().upper()
+            if mc and mc not in marcas:
+                res.append(it)
+                marcas.add(mc)
+        for it in lista:
+            if len(res) >= 6: break
+            if it not in res:
+                res.append(it)
+        return res
+    top_a, top_d = tomar_6(arabes), tomar_6(diseno)
+    elegidos = []
+    for i in range(6):
+        if i < len(top_a): elegidos.append(top_a[i])
+        if i < len(top_d): elegidos.append(top_d[i])
+    for rk, it in enumerate(elegidos, 1):
+        it['t10'] = 1
+        it['rk10'] = rk
     return elegidos
 
 def main():

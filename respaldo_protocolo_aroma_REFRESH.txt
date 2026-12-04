@@ -1,3 +1,4 @@
+=== LEER PROTOCOLO Y SEGUIRLO AL PIE DE LA LETRA, PROHIBIDO SALTARSE REGLAS ===
 REGLA #0 (PRIORIDAD SUPREMA E INVIOLABLE - POR ENCIMA DE TODAS LAS DEMAS):
 - Este catalogo es propiedad exclusiva del usuario (Distribuidora MACR), NO de la IA.
 - PROHIBIDO restaurar versiones viejas (git checkout, git reset o backups) ni
@@ -107,14 +108,15 @@ REGLA #0 (PRIORIDAD SUPREMA E INVIOLABLE - POR ENCIMA DE TODAS LAS DEMAS):
 78. PROHIBIDO RECONSTRUIR URLs EXTERNAS A MANO EN COLAB: Leer siempre archivos locales ya capturados y envolver lecturas externas en try/except.
 79. PROHIBIDO .replace() MULTILINEA Y assert CRUDOS: Toda edicion en index.html debe hacerse por indice exacto de linea verificada o subcadena exacta de una linea.
 80. PROHIBIDO HARDCODEAR INDICES FIJOS (lineas[74]): Localizar siempre el indice real dinamicamente buscando la ancla corta unica en enumerate(lineas) y verificar idx != -1 antes de editar.
+81. PROHIBIDO INVENTAR ARCHIVOS O SALTARSE REGLAS NUNCA MAS (NO INVENTAR / NO SALTARSE REGLAS - PROHIBIDO): Jamas abrir un archivo en Python sin verificar antes os.path.exists(...) y try/except, y prohibido emitir cualquier bloque sin verificar antes cada linea contra las Reglas #0 a #81 del protocolo.
 
 === PUNTO EXACTO DE CONTINUIDAD ===
-FECHA HONDURAS: 2026-12-04 12:36:00 CST (MODULO 1 TOP DE LA SEMANA 12 ROTATIVOS + REGLAS 78-80)
+FECHA HONDURAS: 2026-12-04 12:48:00 CST (MODULO 1 BALANCEADO 6 ARABES + 6 DISENADOR + REGLA 81)
 REPO: distribuidoramacr/Aroma-Parfums | BRANCH: main
 COMPLETADO Y VERIFICADO:
 - Modulo B: Botones 'Al carrito' y 'Consultar stock' ocultos SOLO en modo Admin 0312 (COSTO).
 - Modulo A: Fecha DD/MM (fmtFc) en Subio, Bajo, Oferta, Nuevo y Agotado + orden cronologico por fc + timestamp fc en NUEVO + ultimos 10 nuevos con 03/12 + hora Honduras UTC-6 en Ultima lectura.
-- Modulo 1 (Top de la Semana): Renombrado a 'Top de la Semana' (sin numero fijo), tope de 12 perfumes disponibles (a==0) de casas distintas ordenados por ranking real (rk10, nunca A-Z) y automatizado en motor_sincronizacion.py.
+- Modulo 1 (Top de la Semana): 'Top de la Semana' (sin numero fijo), 12 perfumes disponibles (a==0) balanceados 6 Arabes + 6 Disenador/Nicho de casas distintas ordenados por ranking real (rk10, nunca A-Z) y automatizado en motor_sincronizacion.py.
 
 PENDIENTE EN ORDEN ESTRICTO (UN MODULO A LA VEZ):
 - Modulo 2: Top Tendencias (tr) -> auditar y limpiar exceso de 770 etiquetas.
