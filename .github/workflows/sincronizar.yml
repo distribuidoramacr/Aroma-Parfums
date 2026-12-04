@@ -23,6 +23,6 @@ jobs:
           git config user.name "Robot Aroma Parfums"
           git config user.email "bot@aromaparfums.hn"
           rm -f aprobados.json
-          git add -A datos.js pendientes.json aprobados.json
+          git add -A
           git commit -m "Sync automatico La Fe" || exit 0
           git push
