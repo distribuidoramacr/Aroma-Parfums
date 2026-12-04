@@ -119,5 +119,11 @@ def main():
   if norm(lv.get('c','')) not in casas_ok and lin=='DISENADOR':continue
   ps,ss,ms=calc(lv.get('k',0),lin,lv.get('c',''),lv.get('p_lafe',0))
   cmb.append({'id':'NEW_'+str(ix),'tipo':'NUEVO','n':lv.get('n',''),'c':lv.get('c',''),'l':lin,'i':lv.get('i',''),'k_nuevo':lv.get('k',0),'p_lafe':lv.get('p_lafe',0),'p_sug':ps,'s_sug':(math.ceil((kn+250)/5)*5 if 'arabe' in str(lin).lower() else math.ceil((kn*1.145)/5)*5),'m_sug':(math.ceil((kn+120)/5)*5 if 'arabe' in str(lin).lower() else math.ceil((kn*1.05)/5)*5)});ix+=1
- json.dump({'fecha':os.popen('date -u +%Y-%m-%dT%H:%M:%SZ').read().strip(),'cambios':cmb},open('pendientes.json','w',encoding='utf-8'),ensure_ascii=False,indent=2)
+ fecha_now=os.popen('date -u +%Y-%m-%dT%H:%M:%SZ').read().strip()
+ if modo=='auto' and cmb:
+     json.dump({'ids':[x['id'] for x in cmb]},open('aprobados.json','w',encoding='utf-8'),ensure_ascii=False)
+     json.dump({'fecha':fecha_now,'cambios':cmb},open('pendientes.json','w',encoding='utf-8'),ensure_ascii=False,indent=2)
+     sys.argv=[sys.argv[0],'aplicar']
+     return main()
+ json.dump({'fecha':fecha_now,'cambios':cmb},open('pendientes.json','w',encoding='utf-8'),ensure_ascii=False,indent=2)
 if __name__=='__main__':main()
