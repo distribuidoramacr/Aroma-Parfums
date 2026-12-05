@@ -599,7 +599,7 @@ window.cargarBuzonSync=function(){
       if(lbl){
         lbl.textContent=(window._syncData.fecha
           ?'Ultima lectura: '+(function(s){var d=new Date(s);if(isNaN(d))return s.slice(0,16).replace('T',' ');var h=new Date(d.getTime()-6*3600000);return h.toISOString().slice(0,16).replace('T',' ')+' (HN)';})(window._syncData.fecha)
-          :'Lunes 6:00 AM o Manual')+' | En espera: '+window._syncData.cambios.length;
+          :'Lunes y Jueves 6:00 AM o Manual')+' | En espera: '+window._syncData.cambios.length;
       }
       if(typeof DATOS==='undefined'&&!window._tiendaDatosCache){
         fetch('datos.js?t='+Date.now()).then(function(r){return r.text();}).then(function(tx){
