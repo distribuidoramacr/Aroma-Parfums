@@ -85,3 +85,4 @@ TODA INTERVENCION REQUIERE LECTURA PREVIA COMPLETA CON repr() Y AUTORIZACION EXP
 79. PROHIBICION DE PATCHING FRAGIL EN PYTHON: Prohibido usar re.sub() o .replace() a ciegas sin haber leido previamente la linea exacta completa con repr().
 80. CONTINUIDAD DE ESTADO ENTRE MODOS: Todo filtro de linea, genero o estado debe operar identicamente en Modo Detalle, Socio, Mayorista y Modo Costo (0312).
 81. REGISTRO OBLIGATORIO EN BITACORA: Todo cambio aprobado y verificado en vivo debe quedar asentado en respaldo_protocolo_aroma.txt y sincronizado en GitHub.
+82. PROHIBIDO INCLUIR COMILLAS DE TEMPLATE LITERAL EN ANCLAS: Nunca incluir comillas invertidas ni comillas simples alrededor de ${...} al construir anclas desde repr(); usar exclusivamente identificadores ASCII puros sin comillas y verificar siempre su count() real en solo lectura antes de reemplazar.
