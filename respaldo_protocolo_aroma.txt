@@ -1,4 +1,13 @@
-=== PROTOCOLO MAESTRO AROMA PARFUMS (REGLAS 1-46) ===
+REGLA #0 (PRIORIDAD SUPREMA E INVIOLABLE - POR ENCIMA DE TODAS LAS DEMAS):
+- Este catalogo es propiedad exclusiva del usuario (Distribuidora MACR), NO de la IA.
+- PROHIBIDO restaurar versiones viejas (git checkout, git reset o backups) ni modificar, sobrescribir o tocar absolutamente NADA de lo que ya esta hecho y funcionando en vivo (datos.js, index.html, motor_sincronizacion.py, precios, disponibilidad o modulos activos) sin autorizacion explicita previa del usuario.
+- Toda intervencion exige auditoria previa de SOLO LECTURA (Reglas 35/36) y confirmacion expresa antes de escribir en disco.
+
+REGLA #0-C (PROHIBICION ABSOLUTA DE SOBRESCRIBIR):
+QUEDA TERMINANTEMENTE PROHIBIDO SOBRESCRIBIR, REEMPLAZAR O MODIFICAR FUNCIONES, BOTONES O LINEAS EXISTENTES QUE YA FUNCIONAN.
+TODA INTERVENCION REQUIERE LECTURA PREVIA COMPLETA CON repr() Y AUTORIZACION EXPRESA ANTES DE GUARDAR.
+
+=== PROTOCOLO MAESTRO AROMA PARFUMS (REGLAS 1-81) ===
 1. Un solo bloque de codigo limpio por mensaje.
 2. Avanzar estrictamente un solo modulo y un solo boton a la vez.
 3. Esperar siempre fotografia de confirmacion antes de seguir.
@@ -19,7 +28,7 @@
 20. VALIDAR SCRIPTS VS JSON (json.loads vs node --check).
 21. BITACORA DE CONTINUIDAD: fecha, commit, tarea y siguiente.
 22. PUSH AUTOMATICO OBLIGATORIO con git push origin main.
-23. RESPALDO AUTOMATICO DE SESION en respaldo_protocolo_aroma.txt
+23. RESPALDO AUTOMATICO DE SESION en respaldo_protocolo_aroma.txt.
 24. CIERRES CORTOS Y GESTION DE SCRIPTS (mismo count <script).
 25. ANCLAS DE TEXTO VISIBLE SIN CSS (prohibido style=...).
 26. PROHIBIDO EMOJIS EN ANCLAS.
@@ -43,58 +52,36 @@
 44. PROHIBIDO find('}') EN JS Y NODE --CHECK OBLIGATORIO.
 45. AUDITORIA DE ELEMENTOS EXISTENTES ANTES DE INSERTAR.
 46. PROHIBIDO ASUMIR ATRIBUTOS DE BOTON SIN LEER; usar window.location.assign en iOS/Android.
-
-
 47. AUDITORIA PREVIA DE DUPLICADOS Y CONTEO RELATIVO: Prohibido escribir assert h2.count(fn) == 1 sin imprimir antes todas las posiciones (POS 0 en adelante) de fn en el archivo base (Reglas 6, 7, 38 y 42).
-
-
 48. URLS COMPLETAS SIN FRAGMENTAR: Prohibido armar URLs con f-strings partidos; usar siempre el dominio completo verificado https://lafe.com.
-
 49. CERO REINTENTOS CON EL MISMO METODO: Si un metodo falla una vez (traductor navegador, red o entorno), prohibido repetir variantes; usar lectura local directa sin red ni URLs externas.
-
 50. CERO SUPOSICIONES EN REEMPLAZOS PY: localizar la linea exacta por ancla corta unica en splitlines(), extraer ind real y validar con compile(txt2,'<mem>','exec') antes de guardar.
-
-51. BLINDAJE DE CONTINUIDAD EN VIVO: Cada ejecucion sobrescribe
-
+51. BLINDAJE DE CONTINUIDAD EN VIVO: Cada ejecucion sobrescribe respaldo_protocolo_aroma.txt y sube a GitHub.
 54. AUDITORIA PREVIA DE ANCLA Y VERIFICACION DE REGLAS ANTES DE ENVIAR BLOQUE.
-
 55. AL FINALIZAR CADA ENTREGA, AJUSTE O MODULO, DISPARAR SIEMPRE files.download('index.html') PARA GUARDAR COPIA LOCAL Y SUBIR CON git push origin main.
-
 56. PROHIBIDO ADIVINAR SANGRIAS O ANCLAS EN PYTHON (USAR INDICE DE LINEA VERIFICADO) Y PROHIBIDO DAR POR CERRADO UN MODULO SIN PRUEBA REAL EN VIVO.
-
 57. PROHIBIDO ESCRIBIR URLS CON BARRAS LITERALES EN PYTHON; USAR SIEMPRE s = chr(47).
-
 58. PROHIBIDO ESCRIBIR ANCLAS MULTILINEA O CON ESPACIOS ADIVINADOS; USAR SIEMPRE REGEX CON \s* ACOTADA AL BLOQUE O INDICE DE LINEA VERIFICADO CON repr().
-
 59. PROHIBIDO USAR REGEX CON BARRAS INVERTIDAS AL COPIAR; LEER SIEMPRE CON repr() Y USAR SUBCADENA LITERAL EXACTA.
-
 60. PROHIBIDO AVANZAR AL SIGUIENTE MODULO SIN HABER CERRADO Y VERIFICADO EN VIVO EL MODULO ACTUAL.
-
 61. ANTES DE CUALQUIER git commit EN COLAB, EJECUTAR SIEMPRE git config user.email Y user.name PARA EVITAR CalledProcessError.
-
-61. ANTES DE CUALQUIER git commit EN COLAB, EJECUTAR git config user.email Y user.name.
-
 62. PROHIBIDO TRANSCRIBIR CADENAS DESDE CAPTURAS SIN VERIFICARLAS CON repr() (REGLA 54/59).
-
 63. PROHIBIDO USAR check=True EN git commit; CONFIGURAR SIEMPRE git user.email/user.name Y VALIDAR git status --porcelain ANTES.
-
 64. PROHIBIDO USAR INDICES CON CORCHETES DE CERO EN BLOQUES PARA COPIAR (SE PIERDEN EN MARKDOWN); USAR SIEMPRE .partition().
-
 65. CADA MODIFICACION O RESTAURACION DE index.html DEBE EJECUTAR SIEMPRE files.download('index.html') PARA DEJARLO ACTUALIZADO EN LA PC.
-- Regla 67: Entregar Refresh de Continuidad cada 8 ciclos (pregunta+respuesta) y validar siempre cadenas exactas con repr() en solo lectura antes de reemplazar.
-- Regla 68: Prohibido usar anclas largas con corchetes o escapes multilinea en reemplazos; construir corchetes con chr(91)/chr(93) si se requieren.
-- Regla 69: Prohibido absoluto usar find() + slicing para modificar codigo JS o HTML; usar unicamente reemplazos exactos de frases cortas unicas validados con node --check antes de escribir.
-
-=== PUNTO EXACTO DE CONTINUIDAD ===
-FECHA_HONDURAS: 2026-11-28 15:35 CST | REGLAS ACTIVAS: 1 A 69
-REPO: distribuidoramacr/Aroma-Parfums | WEB: distribuidoramacr.github.io/Aroma-Parfums
-COMPLETADO Y VERIFICADO EN VIVO (CON CAPTURAS):
-- Ofertas 50%/50% + badge 'OFERTA -L {d} -> L {precio_con_oferta}' + '✓ Oferta aplicada en el precio final' en Detalle, Socio y Mayorista.
-- Carrito ('Tu Pedido') + WhatsApp con '🔥 Descuento Oferta: -L {descOf}' restado del Total estimado.
-- 3 Filtros combinables en vivo + GitHub Actions: 🔥 Top Tendencias (571), 🏆 Más Vendidas (466), 🎩 Clásicas (401).
-PENDIENTE AL RETOMAR:
-1. Sincronizar la barra flotante inferior del carrito ('1 perfumes • Total: L ...') para que reste también descOf (igual que cartTotalModal).
-2. Siguiente módulo comercial a elección del usuario.
-
-=== MODULO 1 (2026-12-04 22:50) ===
-Base=4223 | TR=24 | MV=448
+66. PROHIBIDO REESCRIBIR FUNCIONES COMPLETAS DE JS O HTML; APLICAR UNICAMENTE ADICIONES QUIRURGICAS VERIFICADAS.
+67. Entregar Refresh de Continuidad cada 8 ciclos (pregunta+respuesta) y validar siempre cadenas exactas con repr() en solo lectura antes de reemplazar.
+68. ETIQUETAS DE RANKING SOLO EN DISPONIBLES REALES (a==0) salvo Top Tendencias (3 estados) y prohibido incluir perfumeria arabe dentro de Nicho o Clasicas.
+69. PROHIBIDO COPIAR EMOJIS O COMILLAS DE UNA CAPTURA PARA USAR COMO ANCLA: Localizar siempre por ancla ASCII pura sin emojis y validar conteo antes de reemplazar.
+70. PROHIBIDO BUSCAR ATAJOS O SALTAR AUDITORIA POR AHORRAR TIEMPO: Prohibido combinar lectura y escritura en el mismo turno o asumir variables/claves sin haberlas impreso antes en pantalla.
+71. PROHIBIDO ASUMIR RUTAS DE GIT SIN DETECTAR REPO CLONADO: Usar siempre /content/repo_push (clonando con userdata si no existe) antes de ejecutar git status, commit o push.
+72. PROHIBIDO PEDIR SUBIDA MANUAL A GITHUB: Toda entrega debe ejecutar automaticamente git push origin main (verificando EXIT CODE: 0) junto con files.download('index.html').
+73. VALIDACION OBLIGATORIA DE CONTEO ANTES DE ESCRIBIR datos.js: Verificar en memoria que el total de productos no cambie y que el numero de modificados sea exacto antes de guardar.
+74. CHECKLIST PRE-VUELO OBLIGATORIO: Verificar antes de cada bloque: (a) lectura previa hecha, (b) anclas ASCII verificadas con repr(), (c) textwrap 70, (d) node --check / compile = 0, (e) push + download.
+75. SINCRONIZACION DE VARIABLES GLOBALES DE FILTRO: Verificar siempre que el evento onclick (#linePills) y applyFilters() usen exactamente el mismo identificador (selectedLinea).
+76. PROHIBIDO USAR CARACTERES ALTERABLES EN BLOQUES DE CHAT: Construir barras (chr(47)), pipes (chr(124)) y corchetes (chr(91)/chr(93)) dinamicamente en Python.
+77. SEPARACION ESTRICTA DE LINEAS COMERCIALES: Marcas arabes (Lattafa, Afnan, Armaf, Al Haramain, Rasasi, Swiss Arabian, etc.) pertenecen exclusivamente a linea 'Arabe', nunca a 'Nicho'.
+78. LECTURA ACOTADA SIN RUIDO: Al inspeccionar index.html, filtrar siempre por rango de lineas (itertools.islice) para evitar imprimir bloques largos de FAQ.
+79. PROHIBICION DE PATCHING FRAGIL EN PYTHON: Prohibido usar re.sub() o .replace() a ciegas sin haber leido previamente la linea exacta completa con repr().
+80. CONTINUIDAD DE ESTADO ENTRE MODOS: Todo filtro de linea, genero o estado debe operar identicamente en Modo Detalle, Socio, Mayorista y Modo Costo (0312).
+81. REGISTRO OBLIGATORIO EN BITACORA: Todo cambio aprobado y verificado en vivo debe quedar asentado en respaldo_protocolo_aroma.txt y sincronizado en GitHub.
