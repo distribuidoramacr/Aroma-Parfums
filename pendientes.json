@@ -1,20 +1,4 @@
 {
   "fecha": "2026-12-17T19:09:05Z",
-  "cambios": [
-    {
-      "id": "108",
-      "tipo": "SUBIO",
-      "n": "CAROLINA HERRERA LA BOMBA INTENSA EDP 80ML (M)",
-      "c": "CAROLINA HERRERA",
-      "l": "DISENADOR",
-      "i": "https://cdn.shopify.com/s/files/1/0436/0496/7573/files/Disenosintitulo-2026-12-14T161436.585.png?v=1797286481",
-      "k_ant": 3550,
-      "k_nuevo": 4300,
-      "diff": 750,
-      "p_ant": 4430,
-      "p_sug": 5365,
-      "s_sug": 4925,
-      "m_sug": 4515
-    }
-  ]
+  "cambios": []
 }
