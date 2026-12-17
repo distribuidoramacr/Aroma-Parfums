@@ -12,24 +12,6 @@
       "detalle": "Agotado en La Fe"
     },
     {
-      "id": "CAROLINA HERRERA LA BOMBA EDP 80ML (M)",
-      "tipo": "OFERTA",
-      "n": "CAROLINA HERRERA LA BOMBA EDP 80ML (M)",
-      "c": "CAROLINA HERRERA",
-      "l": "Diseñador",
-      "i": "https://www.tiendalafe.com/cdn/shop/files/Disenosintitulo-2026-03-24T111703.618.png?v=1774372626&width=800&format=webp",
-      "k_ant": 3950,
-      "k_nuevo": 3550,
-      "diff": -400,
-      "rebaja_lafe": 400,
-      "p_ant": 4905,
-      "s_ant": 4430,
-      "m_ant": 4095,
-      "p_sug": 4705,
-      "s_sug": 4230,
-      "m_sug": 3895
-    },
-    {
       "id": "CHANEL CHANCE EAU FRAICHE EDT 100ML (M)",
       "tipo": "DISP",
       "n": "CHANEL CHANCE EAU FRAICHE EDT 100ML (M)",
@@ -68,24 +50,6 @@
       "i": "https://www.tiendalafe.com/cdn/shop/files/Disenosintitulo-2025-02-28T125153.618.png?v=1740768731&width=800&format=webp",
       "a_nuevo": 1,
       "detalle": "Agotado en La Fe"
-    },
-    {
-      "id": "PACO RABANNE MILLION GOLD PURE DIAMONDS FOR HER EDP 90ML (M)",
-      "tipo": "OFERTA",
-      "n": "PACO RABANNE MILLION GOLD PURE DIAMONDS FOR HER EDP 90ML (M)",
-      "c": "PACO RABANNE",
-      "l": "Diseñador",
-      "i": "https://www.tiendalafe.com/cdn/shop/files/3349668663187.png?v=1791220247&width=800&format=webp",
-      "k_ant": 3500,
-      "k_nuevo": 3300,
-      "diff": -200,
-      "rebaja_lafe": 200,
-      "p_ant": 4365,
-      "s_ant": 3985,
-      "m_ant": 3645,
-      "p_sug": 4265,
-      "s_sug": 3885,
-      "m_sug": 3545
     },
     {
       "id": "PARIS HILTON ICONIC EDP 100ML (M)",
