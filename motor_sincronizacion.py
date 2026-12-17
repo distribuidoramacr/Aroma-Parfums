@@ -1,3 +1,16 @@
+def blindar_pureza_h1(items):
+    nicho_ok = {'XERJOFF','CREED','PARFUMS DE MARLY','TOM FORD','MONTALE','MANCERA','INITIO PARFUMS','INITIO PARFUMS PRIVES','KILIAN','MAISON FRANCIS KURKDJIAN','ROJA DOVE','ROJA PARFUMS','AMOUAGE','NISHANE','GIARDINI DI TOSCANA','KAYALI','PARFUM THE LAB'}
+    for x in items:
+        c = (x.get('c') or '').upper()
+        if x.get('l') == 'Nicho' and c not in nicho_ok:
+            x['l'] = 'Árabe'
+        if x.get('l') == 'Árabe' and x.get('cl') == 1:
+            x['cl'] = 0
+        if x.get('a') != 0:
+            x['t10'] = 0
+            x['mv'] = 0
+            x['cl'] = 0
+
 import time
 import math
 import os,sys,json,re,math,time
@@ -117,8 +130,9 @@ def main():
      if tp=='SUBIO':it.update({'o':0,'ds':0,'dm':0,'df':0,'sv':abs(sv_v) if sv_v!=0 else 1})
      elif tp in ('BAJO','OFERTA'):it.update({'o':(1 if tp=='OFERTA' else 0),'sv':-abs(sv_v) if sv_v!=0 else -1})
      elif sv_v>0:it.update({'d':abs(sv_v),'ds':max(0,int(c.get('s_ant',sf))-sf),'dm':max(0,int(c.get('m_ant',mf))-mf),'df':abs(int(c.get('diff',0)))})
+  blindar_pureza_h1(items)
   recalcular_top_semana(items)
-    open('datos.js','w',encoding='utf-8').write(a+'='+json.dumps(items,ensure_ascii=False,separators=(',',':'))+';\n')
+  open('datos.js','w',encoding='utf-8').write(a+'='+json.dumps(items,ensure_ascii=False,separators=(',',':'))+';\n')
   pend.update({'cambios':list(c for c in pend.get('cambios',list()) if str(c.get('id') or c.get('n') or '').strip() not in sids)})
   json.dump(pend,open('pendientes.json','w',encoding='utf-8'),ensure_ascii=False,indent=2)
   return
