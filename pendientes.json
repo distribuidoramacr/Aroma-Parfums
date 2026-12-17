@@ -40,21 +40,6 @@
       "detalle": "Agotado en La Fe"
     },
     {
-      "id": "CHRISTIAN DIOR MISS DIOR EDT 100ML (M)",
-      "tipo": "SUBIO",
-      "n": "CHRISTIAN DIOR MISS DIOR EDT 100ML (M)",
-      "c": "CHRISTIAN DIOR",
-      "l": "Diseñador",
-      "i": "https://www.tiendalafe.com/cdn/shop/files/Disenosintitulo-2026-07-20T174944.893.png?v=1784591388&width=800&format=webp",
-      "k_ant": 3200,
-      "k_nuevo": 3600,
-      "diff": 400,
-      "p_ant": 3995,
-      "p_sug": 4490,
-      "s_sug": 4125,
-      "m_sug": 3780
-    },
-    {
       "id": "DUMONT NITRO ELIXIR POUR HOMME EXTRAIT DE PARFUM 100ML (H) (DUPE YVES SAINT LAURENT NITRO ELIXIR POUR HOMME PARFUM)",
       "tipo": "DISP",
       "n": "DUMONT NITRO ELIXIR POUR HOMME EXTRAIT DE PARFUM 100ML (H) (DUPE YVES SAINT LAURENT NITRO ELIXIR POUR HOMME PARFUM)",
@@ -73,46 +58,6 @@
       "i": "https://www.tiendalafe.com/cdn/shop/products/737052189765.jpg?v=1628020720&width=800&format=webp",
       "a_nuevo": 1,
       "detalle": "Agotado en La Fe"
-    },
-    {
-      "id": "JEAN PAUL GAULTIER LE MALE EDT 200ML (H)",
-      "tipo": "DISP",
-      "n": "JEAN PAUL GAULTIER LE MALE EDT 200ML (H)",
-      "c": "JEAN PAUL GAULTIER",
-      "l": "Diseñador",
-      "i": "https://www.tiendalafe.com/cdn/shop/files/Disenosintitulo-2024-05-18T111355.657.png?v=1716052440&width=800&format=webp",
-      "a_nuevo": 0,
-      "detalle": "Disponible de nuevo"
-    },
-    {
-      "id": "JEAN PAUL GAULTIER LE MALE EDT 200ML (H)",
-      "tipo": "SUBIO",
-      "n": "JEAN PAUL GAULTIER LE MALE EDT 200ML (H)",
-      "c": "JEAN PAUL GAULTIER",
-      "l": "Diseñador",
-      "i": "https://www.tiendalafe.com/cdn/shop/files/Disenosintitulo-2024-05-18T111355.657.png?v=1716052440&width=800&format=webp",
-      "k_ant": 3000,
-      "k_nuevo": 3300,
-      "diff": 300,
-      "p_ant": 3745,
-      "p_sug": 4115,
-      "s_sug": 3780,
-      "m_sug": 3465
-    },
-    {
-      "id": "LANCOME IDOLE PEACH 'N ROSES EDP 100ML (M)",
-      "tipo": "SUBIO",
-      "n": "LANCOME IDOLE PEACH 'N ROSES EDP 100ML (M)",
-      "c": "LANCOME",
-      "l": "Diseñador",
-      "i": "https://www.tiendalafe.com/cdn/shop/files/3614274510133.png?v=1788803437&width=800&format=webp",
-      "k_ant": 3100,
-      "k_nuevo": 3200,
-      "diff": 100,
-      "p_ant": 3865,
-      "p_sug": 3990,
-      "s_sug": 3665,
-      "m_sug": 3360
     },
     {
       "id": "PACO RABANNE INVICTUS PARFUM 100ML (H)",
@@ -171,21 +116,6 @@
       "i": "https://www.tiendalafe.com/cdn/shop/files/Disenosintitulo-2026-07-22T160629.856.png?v=1784757994&width=800&format=webp",
       "a_nuevo": 1,
       "detalle": "Agotado en La Fe"
-    },
-    {
-      "id": "ARMAF CLUB DE NUIT ELITE EDP 100ML (H) (DUPE WILD VETIVER CREED)",
-      "tipo": "SUBIO",
-      "n": "ARMAF CLUB DE NUIT ELITE EDP 100ML (H) (DUPE WILD VETIVER CREED)",
-      "c": "ARMAF",
-      "l": "Arabe",
-      "i": "https://cdn.shopify.com/s/files/1/0436/0496/7573/files/CDN-Elite-105-ml-edp-group.webp?v=1793226460",
-      "k_ant": 1350,
-      "k_nuevo": 1400,
-      "diff": 50,
-      "p_ant": 1745,
-      "p_sug": 1795,
-      "s_sug": 1650,
-      "m_sug": 1520
     },
     {
       "id": "80",
