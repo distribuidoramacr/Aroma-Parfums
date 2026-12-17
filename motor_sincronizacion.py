@@ -126,7 +126,7 @@ def main():
     elif tp in('SUBIO','BAJO','OFERTA'):
      kf=int(c.get('k_nuevo',it.get('k',0)));pf=int(ped.get(cid,c.get('p_sug',it.get('p',0))));sf=m5a(kf+((pf-kf)*0.5));mf=int(c.get('m_sug',it.get('m',0)))
      pa_v=int(c.get('p_ant',it.get('p',pf)));sv_v=pf-pa_v
-     it.update({'fc':int(time.time()),'av':sv_v,'k':kf,'p':pf,'s':sf,'m':mf,'sv':sv_v,'o':(1 if tp=='OFERTA' else 0),'w':0})
+     it.update({'fc':int(time.time()),'av':sv_v,'k':kf,'p':pf,'s':sf,'m':mf,'sv':sv_v,'o':0,'w':0})
      if tp=='SUBIO':it.update({'o':0,'ds':0,'dm':0,'df':0,'sv':abs(sv_v) if sv_v!=0 else 1})
      elif tp in ('BAJO','OFERTA'):it.update({'o':(1 if tp=='OFERTA' else 0),'sv':-abs(sv_v) if sv_v!=0 else -1})
      elif sv_v>0:it.update({'d':abs(sv_v),'ds':max(0,int(c.get('s_ant',sf))-sf),'dm':max(0,int(c.get('m_ant',mf))-mf),'df':abs(int(c.get('diff',0)))})
